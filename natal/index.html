@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07103f">
+<title>Calendário do Advento da 100zinho</title>
+<meta name="description" content="Abra uma caixa por dia, de 1º a 25 de dezembro, e concorra a prêmios da 100zinho da Sorte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#03061f; --bg1:#07103f;
+  --azul:#3d5cff; --ciano:#5fd0ff; --roxo:#8b3dff; --roxo2:#c07bff; --magenta:#e84dff;
+  --verde:#46e07a; --vermelho:#ff3b55; --ouro:#ffc93c; --ouro2:#e39a12;
+  --creme:#eef1ff; --cinza:#7f8ad6;
+  --cut:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+  --cut-s:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+  --borda:linear-gradient(180deg,#6f8cff,#2b3bd6 45%,#1b2390);
+  --miolo:linear-gradient(180deg,#121b6e,#0a0f4a 60%,#080c3a);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg0)}
+body{font-family:'Exo 2',system-ui,sans-serif;font-weight:500;color:var(--creme);min-height:100dvh;overflow-x:hidden;
+  background:
+   radial-gradient(420px 300px at 50% 260px,rgba(123,61,255,.35),transparent 70%),
+   radial-gradient(700px 500px at 50% 0,rgba(45,70,255,.35),transparent 70%),
+   linear-gradient(180deg,#081255 0%,var(--bg1) 35%,var(--bg0) 100%) no-repeat;}
+/* feixes de luz do palco */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+   linear-gradient(115deg,transparent 42%,rgba(90,120,255,.16) 46%,transparent 50%),
+   linear-gradient(65deg,transparent 42%,rgba(90,120,255,.16) 46%,transparent 50%),
+   linear-gradient(100deg,transparent 20%,rgba(120,80,255,.10) 24%,transparent 28%),
+   linear-gradient(80deg,transparent 72%,rgba(120,80,255,.10) 76%,transparent 80%)}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:12px 12px calc(32px + env(safe-area-inset-bottom))}
+.oculto{display:none!important}
+
+/* moldura chanfrada com borda neon */
+.frame{position:relative;isolation:isolate;clip-path:var(--cut);background:var(--borda);padding:16px}
+.frame::before{content:"";position:absolute;inset:2px;clip-path:var(--cut);background:var(--miolo);z-index:-1}
+.frame::after{content:"";position:absolute;left:18%;right:18%;top:2px;height:1px;background:linear-gradient(90deg,transparent,rgba(160,190,255,.9),transparent);z-index:-1}
+.frame.s,.frame.s::before{clip-path:var(--cut-s)}
+.glow{filter:drop-shadow(0 0 10px rgba(61,92,255,.45))}
+.rotulo{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#4f5bb0;text-align:center;margin:16px 0 8px}
+
+header{text-align:center;padding:10px 0 4px}
+.selo{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6f7bd0}
+h1{font-size:32px;line-height:1;font-weight:900;margin:8px 0 8px;letter-spacing:-.01em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff 35%,#a9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #0a0f4a) drop-shadow(0 0 16px rgba(95,208,255,.35))}
+h1 em{font-style:italic;display:block;background:linear-gradient(180deg,#f3d0ff,#c07bff 50%,#8b3dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:13px;color:#9aa5e8;line-height:1.45;max-width:330px;margin:0 auto}
+
+/* ---------- formulário ---------- */
+#telaCadastro{margin-top:16px}
+.form{display:grid;gap:12px;padding:4px}
+label{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7f8ad6}
+input[type=text],input[type=tel]{width:100%;margin-top:6px;font:700 17px 'Exo 2',sans-serif;padding:14px 16px;border-radius:12px;border:1.5px solid #2a3596;background:#050934;color:#fff;outline:none;box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
+input::placeholder{color:#4b5599}
+input:focus{border-color:var(--ciano);box-shadow:0 0 0 3px rgba(95,208,255,.15),inset 0 2px 10px rgba(0,0,0,.5)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;color:#aab3ec;text-transform:none;letter-spacing:0;font-weight:500}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--roxo);flex:none}
+.check a{color:var(--ciano)!important}
+
+/* botão estilo BET */
+.btn{appearance:none;border:0;cursor:pointer;width:100%;position:relative;isolation:isolate;clip-path:var(--cut);
+  font:900 18px 'Exo 2',sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:17px 18px;color:#fff;
+  background:linear-gradient(180deg,#e0b8ff,#8b3dff 50%,#5a1fd0);transition:transform .08s,filter .15s}
+.btn::before{content:"";position:absolute;inset:2px;clip-path:var(--cut);z-index:-1;background:linear-gradient(180deg,#9d55ff 0%,#7a2df0 45%,#5718c9 100%);box-shadow:inset 0 0 18px rgba(255,255,255,.18)}
+.btn span,.btn{text-shadow:0 2px 0 rgba(40,8,110,.7),0 0 12px rgba(220,180,255,.5)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{filter:grayscale(.6);opacity:.6;pointer-events:none}
+.btn.verde{background:linear-gradient(180deg,#b4ffcd,#2fd36a 50%,#0f8f3c)} .btn.verde::before{background:linear-gradient(180deg,#4ee586,#22b456 50%,#0f8a3a)}
+.btn.verde{text-shadow:0 2px 0 rgba(5,70,30,.7)}
+.btn.fantasma{background:linear-gradient(180deg,#5b74ff,#2232b8);font-size:14px;text-transform:none;font-weight:800;text-shadow:none}
+.btn.fantasma::before{background:var(--miolo)}
+.btn.mini-b{width:auto;font-size:13px;padding:11px 16px}
+.erro{color:#ff8fa0;font-size:13px;font-weight:700;min-height:1em}
+.mini{font-size:11px;color:#5d68b8;text-align:center;line-height:1.6}
+.mini a,.mini button{color:#8f9ae0;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* ---------- HUD ---------- */
+.hud-row{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}
+.hud{display:flex;align-items:center;gap:6px;padding:7px}
+.hud.esq{flex:1;min-width:0}
+.hb{width:38px;height:38px;flex:none;border:0;border-radius:10px;cursor:pointer;color:#fff;font-size:16px;font-weight:900;
+  background:linear-gradient(180deg,#4f6bff,#2a3bd0);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 12px rgba(61,92,255,.5)}
+.hl{display:flex;align-items:center;gap:6px;border:0;background:none;color:#d8ddff;font:700 12px 'Exo 2';cursor:pointer;padding:0 6px;white-space:nowrap}
+.hl i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#d8ddff;color:#0a0f4a;display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+.saldo{gap:8px;padding:7px 7px 7px 10px;cursor:pointer;border:0;color:inherit;font:inherit;text-align:left}
+.saldo .coin{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;
+  background:radial-gradient(circle at 35% 30%,#b8ffcf,#2fd36a 55%,#0d7a33);box-shadow:0 0 0 2px #0d5a28,0 0 10px rgba(70,224,122,.6)}
+.saldo small{display:block;font-size:9px;font-weight:700;color:#6f7bd0;letter-spacing:.04em}
+.saldo b{display:block;font-size:16px;font-weight:900;line-height:1.1}
+.saldo .mais{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#6cf097,#1fb455);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 12px rgba(70,224,122,.55)}
+.ola{display:flex;justify-content:center;gap:6px;font-size:12px;color:#8f9ae0;margin:4px 0 0}
+.ola b{color:#fff}
+
+/* ---------- palco: caixa do dia ---------- */
+.hero{text-align:center;margin:4px 0 4px}
+.hero .big{font-size:76px;font-weight:900;line-height:.9;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff 40%,#9fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0a0f4a) drop-shadow(0 0 18px rgba(95,208,255,.35))}
+.hero .big-l{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#4f5bb0;margin-top:4px}
+.stage{position:relative;height:200px;margin:4px auto 0;max-width:340px}
+.stage .raio{position:absolute;left:50%;bottom:44px;width:220px;height:170px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(160,90,255,.55),transparent 65%)}
+.stage .gift-g{position:absolute;left:50%;bottom:40px;width:150px;height:150px;transform:translateX(-50%);animation:flutua 2.6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(160,90,255,.5))}
+@keyframes flutua{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
+.plat{position:absolute;left:0;right:0;bottom:0;height:52px;clip-path:polygon(7% 0,93% 0,100% 40%,100% 100%,0 100%,0 40%);
+  background:linear-gradient(180deg,#2a3bd0 0%,#151d7a 30%,#0b1050 100%)}
+.plat::before{content:"";position:absolute;left:9%;right:9%;top:3px;height:14px;clip-path:polygon(2% 0,98% 0,100% 100%,0 100%);background:linear-gradient(180deg,#1b2590,#0f1660)}
+.plat::after{content:"";position:absolute;left:6%;right:6%;bottom:14px;height:5px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,#d58bff 0 10px,transparent 10px 14px);box-shadow:0 0 12px #c07bff,0 0 24px #8b3dff;opacity:.95}
+.hero .btn{max-width:300px;margin:16px auto 0;display:block}
+.aviso{display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px;line-height:1.35;margin:4px 0 0}
+.aviso .n{font-size:28px;font-weight:900;line-height:1;flex:none}
+.aviso.ok{background:linear-gradient(180deg,#8cffb3,#1fae52)} .aviso.ouro{background:linear-gradient(180deg,#ffe58a,#c88a10)}
+
+/* presente desenhado em CSS */
+.gift-g{--c1:#ff5468;--c2:#c8102e;--f:#5b8cff;position:relative;display:block}
+.gift-g::before{content:"";position:absolute;left:10%;right:10%;bottom:6%;top:38%;border-radius:12%;
+  background:linear-gradient(90deg,transparent 41%,var(--f) 41%,var(--f) 59%,transparent 59%),linear-gradient(160deg,var(--c1),var(--c2));
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.45)}
+.gift-g::after{content:"";position:absolute;left:4%;right:4%;top:26%;height:18%;border-radius:10%;
+  background:linear-gradient(90deg,transparent 41%,var(--f) 41%,var(--f) 59%,transparent 59%),linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.gift-g i{position:absolute;left:50%;top:6%;width:46%;height:24%;transform:translateX(-50%)}
+.gift-g i::before,.gift-g i::after{content:"";position:absolute;top:0;width:52%;height:100%;border:4px solid var(--f);border-radius:50% 50% 40% 40%;box-sizing:border-box}
+.gift-g i::before{left:0;transform:rotate(-20deg)} .gift-g i::after{right:0;transform:rotate(20deg)}
+.stage .gift-g i::before,.stage .gift-g i::after{border-width:9px}
+.gift-g.ouro{--c1:#ffe58a;--c2:#e39a12;--f:#ff3b55}
+.gift-g.roxo{--c1:#c08bff;--c2:#6a2be0;--f:#ffc93c}
+.gift-g.azul{--c1:#7fb0ff;--c2:#2447d6;--f:#ff3b55}
+
+/* ---------- multiplicadores (sequência) ---------- */
+.seq{padding:12px}
+.seq-top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;text-align:center}
+.seq .chama{font-size:13px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ffb347,#ff3b55);border-radius:8px;padding:3px 8px;box-shadow:0 0 12px rgba(255,90,80,.5)}
+.seq b{font-size:12px;font-weight:700;color:#aab3ec}
+.barra{display:none}
+.marcos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.marcos span{position:relative;isolation:isolate;clip-path:var(--cut-s);background:linear-gradient(180deg,#3a4ad8,#1a2290);padding:10px 2px 9px;text-align:center;font-size:9px;font-weight:700;color:#8f9ae0;line-height:1.3}
+.marcos span::before{content:"";position:absolute;inset:1.5px;clip-path:var(--cut-s);background:linear-gradient(180deg,#0f1663,#090d40);z-index:-1}
+.marcos span em{display:block;font-style:italic;font-weight:900;font-size:26px;line-height:1;letter-spacing:-.02em;margin-bottom:4px}
+.marcos span:nth-child(1) em{color:#5bff8f;text-shadow:0 0 12px rgba(91,255,143,.7)}
+.marcos span:nth-child(2) em{color:#fff;text-shadow:0 0 12px rgba(120,170,255,.9)}
+.marcos span:nth-child(3) em{color:#f07bff;text-shadow:0 0 12px rgba(232,77,255,.8)}
+.marcos span:nth-child(4) em{color:#ffd166;text-shadow:0 0 12px rgba(255,201,60,.8)}
+.marcos span u{display:inline-block;text-decoration:none;margin-top:6px;padding:3px 8px;border-radius:6px;background:#2a3bd0;color:#fff;font-weight:800;font-size:9px}
+.marcos span.ok{background:linear-gradient(180deg,#d8b0ff,#8b3dff)}
+.marcos span.ok u{background:linear-gradient(180deg,#6cf097,#1fb455)}
+
+/* ---------- grade de caixas ---------- */
+.titulo-sec{display:none}
+.grade{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 10px}
+.caixa{position:relative;isolation:isolate;aspect-ratio:.84;border:0;cursor:pointer;font-family:'Exo 2';color:#fff;clip-path:var(--cut-s);
+  background:linear-gradient(180deg,#4a5ef0,#1d2590);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 2px 6px;transition:transform .15s}
+.caixa::before{content:"";position:absolute;inset:1.5px;clip-path:var(--cut-s);background:linear-gradient(180deg,#141d72,#0a0f48);z-index:-1}
+.caixa .n{position:absolute;top:5px;left:6px;font-size:10px;font-weight:900;color:#aab3ec}
+.caixa .gift-g{width:76%;aspect-ratio:1}
+.caixa .ic{font-size:22px;line-height:1;margin-bottom:9px}
+.caixa.especial{background:linear-gradient(180deg,#ffe58a,#b5770c)} .caixa.especial::before{background:linear-gradient(180deg,#3a2a0a,#1a1204)}
+.caixa.futuro .gift-g{filter:saturate(.3) brightness(.55)}
+.caixa.futuro::after{content:"🔒";position:absolute;right:5px;top:4px;font-size:9px}
+.caixa.perdido{filter:grayscale(1) brightness(.5);cursor:default}
+.caixa.aberta{background:linear-gradient(180deg,#6cf097,#178a42)} .caixa.aberta::before{background:linear-gradient(180deg,#0e3a35,#08143f)}
+.caixa.aberta.vazia{background:linear-gradient(180deg,#3a4590,#1a2060)} .caixa.aberta.vazia::before{background:#080c38}
+.caixa.hoje{background:linear-gradient(180deg,#f0d0ff,#9d55ff 50%,#5a1fd0);animation:pulso 1.4s ease-in-out infinite;z-index:2}
+.caixa.hoje::before{background:radial-gradient(circle at 50% 80%,#6a2be0,#2a0f80)}
+.caixa.hoje .n{color:#fff}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10px;color:#5d68b8;margin:0 0 6px;justify-content:center;font-weight:700}
+
+/* ---------- missões ---------- */
+h2{display:none}
+.missoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.missao{position:relative;isolation:isolate;clip-path:var(--cut);display:flex;align-items:center;gap:10px;padding:12px;min-height:72px;color:#fff;text-decoration:none;cursor:pointer;font:inherit;text-align:left;width:100%;border:0;background:var(--borda)}
+.missao::before{content:"";position:absolute;inset:2px;clip-path:var(--cut);background:var(--miolo);z-index:-1}
+.missao .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:20px;background:linear-gradient(180deg,#4f6bff,#2a3bd0);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 12px rgba(61,92,255,.5)}
+.missao.m2 .ic{background:linear-gradient(180deg,#6cf097,#1fb455);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 12px rgba(70,224,122,.5)}
+.missao.m3 .ic{background:linear-gradient(180deg,#d08bff,#7a2df0);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 12px rgba(160,90,255,.6)}
+.missao.m4 .ic{background:linear-gradient(180deg,#ffe58a,#e39a12);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 12px rgba(255,201,60,.5)}
+.missao b{display:block;font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.15}
+.missao small{display:block;font-size:10px;font-weight:600;color:#8f9ae0;line-height:1.3;margin-top:2px}
+.missao .seta{display:none}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(380px 360px at 50% 45%,rgba(123,61,255,.4),transparent 70%),rgba(2,4,22,.94);backdrop-filter:blur(5px)}
+.palco{width:100%;max-width:380px;text-align:center}
+.palco h3{font-size:22px;font-weight:900;margin-bottom:4px;text-transform:uppercase;font-style:italic;letter-spacing:.01em}
+.palco p{font-size:14px;color:#aab3ec;line-height:1.45}
+.presente{position:relative;width:200px;height:200px;margin:24px auto 0;cursor:pointer;z-index:2}
+.presente .corpo{position:absolute;left:12px;right:12px;bottom:6px;height:132px;border-radius:16px;background:linear-gradient(160deg,#ff5468,#c8102e);box-shadow:inset 0 -10px 0 rgba(0,0,0,.22),0 18px 30px rgba(0,0,0,.5)}
+.presente .tampa{position:absolute;left:0;right:0;top:34px;height:46px;border-radius:12px;background:linear-gradient(180deg,#ff6a7c,#d81f3c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s;z-index:2}
+.presente .fitav{position:absolute;left:50%;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,#3d6bff,#8fb8ff,#3d6bff);top:0;bottom:0}
+.presente .laco{position:absolute;left:50%;top:-36px;transform:translateX(-50%);width:92px;height:42px}
+.presente .laco::before,.presente .laco::after{content:"";position:absolute;top:4px;width:44px;height:34px;border:10px solid #5b8cff;border-radius:50% 50% 40% 40%;box-sizing:border-box}
+.presente .laco::before{left:0;transform:rotate(-18deg)} .presente .laco::after{right:0;transform:rotate(18deg)}
+.presente.especial .corpo{background:linear-gradient(160deg,#ffe58a,#e39a12)} .presente.especial .tampa{background:linear-gradient(180deg,#ffe58a,#f0b02a)}
+.presente.especial .fitav{background:linear-gradient(90deg,#c8102e,#ff5468,#c8102e)} .presente.especial .laco::before,.presente.especial .laco::after{border-color:#ff3b55}
+.presente.balanca{animation:balanca .45s}
+@keyframes balanca{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg) scale(1.04)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.presente.aberto .tampa{transform:translateY(-150px) rotate(-24deg);opacity:0}
+.luz{position:absolute;left:50%;top:60%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(200,160,255,.7) 35%,rgba(123,61,255,.4) 55%,transparent 70%);transition:all .8s ease-out;pointer-events:none}
+.presente.aberto .luz{width:460px;height:460px}
+.pedestal{position:relative;width:290px;height:52px;margin:-10px auto 18px}
+.toques{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.toques i{width:30px;height:8px;border-radius:2px;background:#1e2780;transform:skewX(-20deg)}
+.toques i.on{background:linear-gradient(90deg,#c07bff,#e84dff);box-shadow:0 0 10px rgba(232,77,255,.8)}
+.resultado{animation:sobe .5s ease-out both}
+@keyframes sobe{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.premio{font-size:32px;font-weight:900;font-style:italic;text-transform:uppercase;margin:4px 0 12px;line-height:1.05;
+  background:linear-gradient(180deg,#fff 20%,#f07bff 70%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2a0a60) drop-shadow(0 0 16px rgba(232,77,255,.5))}
+.codigo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;font-weight:900;font-size:20px;letter-spacing:.08em;padding:12px 14px}
+.codigo button{border:0;background:linear-gradient(180deg,#4f6bff,#2a3bd0);color:#fff;font:800 12px 'Exo 2';padding:8px 12px;border-radius:8px;cursor:pointer;letter-spacing:0}
+.acoes{display:grid;gap:10px;margin-top:16px}
+.selo-resg{display:inline-block;background:linear-gradient(180deg,#6cf097,#1fb455);color:#fff!important;font-weight:900;padding:6px 14px;border-radius:6px;margin-bottom:8px;box-shadow:0 0 16px rgba(70,224,122,.5)}
+.codigo.usado span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+.lista-premios{display:grid;gap:8px;margin:14px 0;text-align:left;max-height:55vh;overflow:auto}
+.item-premio{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;color:var(--creme);font:inherit;cursor:pointer;text-align:left}
+.item-premio b{display:block;font-size:14px}.item-premio small{font-size:12px;color:#8f9ae0}
+.item-premio em{font-style:normal;font-weight:900;font-size:12px;color:var(--ciano);white-space:nowrap}.item-premio em.ok{color:#5bff8f}
+#confete{position:fixed;inset:0;pointer-events:none;z-index:30}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(180deg,#2a3bd0,#141c7a);color:#fff;font-weight:800;font-size:14px;padding:12px 18px;border-radius:10px;z-index:40;box-shadow:0 0 0 1px #5b74ff,0 10px 30px rgba(0,0,0,.5);animation:sobe .3s;white-space:nowrap}
+.regras{text-align:left;font-size:13px;line-height:1.55;max-height:60vh;overflow:auto;margin:12px 0;color:#c4ccff}
+.regras li{margin:0 0 8px 18px}
+.faixa-teste{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;color:#ffe066;font:800 11px 'Exo 2';text-align:center;padding:6px;display:flex;gap:8px;align-items:center;justify-content:center}
+.faixa-teste select,.faixa-teste button{font:800 12px 'Exo 2';padding:4px 8px;border-radius:8px;border:0;background:#ffe066;color:#111;cursor:pointer}
+body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
+
+/* missões: texto empilhado + XP */
+.missao .tx{flex:1;min-width:0}
+.missao{padding-bottom:20px!important}.missao .xp{position:absolute;bottom:7px;right:12px;font-size:9px;font-weight:900;color:#5bff8f;letter-spacing:.04em}
+.missao.feita .xp{color:#8f9ae0}
+.missao.feita .xp::before{content:"✔ "}
+/* nível / XP */
+.nivel{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px}
+.nivel .lv{width:44px;height:44px;flex:none;display:grid;place-items:center;font-weight:900;font-size:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:linear-gradient(180deg,#f0d0ff,#8b3dff 60%,#4a17b0);text-shadow:0 2px 0 rgba(40,8,110,.7)}
+.nivel .info{flex:1;min-width:0}
+.nivel .info small{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#8f9ae0;letter-spacing:.06em;text-transform:uppercase}
+.nivel .info b{font-size:14px;font-weight:900;display:block;margin:1px 0 5px}
+.xpbar{height:10px;border-radius:3px;background:#060a35;box-shadow:inset 0 0 0 1px #2a3596;overflow:hidden;transform:skewX(-20deg)}
+.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fd0ff,#c07bff,#e84dff);box-shadow:0 0 12px rgba(232,77,255,.8);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+/* atividade recente */
+.recentes{display:flex;justify-content:center;gap:8px;margin:2px 0 0;min-height:52px}
+.recentes .r{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:20px;
+  background:radial-gradient(circle at 40% 30%,#3a4ad8,#141c72);box-shadow:0 0 0 2px #2a3bd0,0 0 10px rgba(61,92,255,.4)}
+.recentes .r b{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:8px;font-weight:900;padding:2px 5px;border-radius:4px;background:#2a3bd0;white-space:nowrap;letter-spacing:.04em}
+.recentes .r.comum b{background:#3d6bff}.recentes .r.raro b{background:#1fb455}.recentes .r.epico b{background:#a43df0}.recentes .r.lendario b{background:#e39a12;color:#2a1500}.recentes .r.vazio{opacity:.55}.recentes .r.vazio b{background:#39407a}
+.recentes .vaz{font-size:11px;color:#4f5bb0;font-weight:700;align-self:center}
+/* contagem regressiva */
+.hero .big.relogio{font-size:54px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.stage.travado .gift-g{filter:saturate(.4) brightness(.6) drop-shadow(0 0 18px rgba(160,90,255,.3));animation:none}
+.stage .cad{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 0 8px rgba(0,0,0,.6))}
+/* conquistas */
+.conq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.badge{position:relative;isolation:isolate;clip-path:var(--cut-s);background:linear-gradient(180deg,#2a3596,#151c66);padding:10px 3px 8px;text-align:center}
+.badge::before{content:"";position:absolute;inset:1.5px;clip-path:var(--cut-s);background:#090d40;z-index:-1}
+.badge .e{font-size:24px;display:block;filter:grayscale(1) brightness(.45)}
+.badge b{display:block;font-size:9px;font-weight:800;color:#4f5bb0;margin-top:4px;line-height:1.2}
+.badge.on{background:linear-gradient(180deg,#ffe58a,#c07bff)}
+.badge.on::before{background:radial-gradient(circle at 50% 30%,#3a1f8a,#0d0f4a)}
+.badge.on .e{filter:drop-shadow(0 0 8px rgba(255,220,120,.7))}
+.badge.on b{color:#fff}
+.conq-cont{font-size:10px;font-weight:800;color:#5bff8f}
+/* raridade */
+.raridade{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;margin-bottom:6px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.raridade.comum{background:#3d6bff}.raridade.raro{background:#1fb455}.raridade.epico{background:linear-gradient(90deg,#8b3dff,#e84dff)}.raridade.lendario{background:linear-gradient(90deg,#ffe58a,#e39a12);color:#2a1500}
+.presente{--rar:#c07bff}
+.presente.revelando .luz{width:300px;height:300px;background:radial-gradient(circle,#fff 0%,var(--rar) 35%,transparent 70%);opacity:.9}
+.xpfloat{display:inline-block;margin:0 0 10px;font-weight:900;font-size:15px;color:#5bff8f;text-shadow:0 0 12px rgba(91,255,143,.7);animation:xpup .9s ease-out both}
+@keyframes xpup{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+.som{width:38px;height:38px;flex:none;border:0;border-radius:10px;cursor:pointer;background:#141c72;color:#fff;font-size:16px;box-shadow:inset 0 0 0 1px #2a3bd0}
+.levelup{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(123,61,255,.45),transparent 60%);animation:lvfade 2.4s ease-out both}
+.levelup div{text-align:center;transform:scale(.6);animation:lvpop 2.4s cubic-bezier(.2,1.6,.4,1) both}
+.levelup small{display:block;font-weight:900;letter-spacing:.2em;color:#5bff8f;font-size:13px}
+.levelup b{display:block;font-size:56px;font-weight:900;font-style:italic;background:linear-gradient(180deg,#fff,#e84dff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(232,77,255,.8))}
+.levelup span{font-weight:800;color:#fff;font-size:16px}
+@keyframes lvpop{0%{transform:scale(.4);opacity:0}15%{transform:scale(1.1);opacity:1}25%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+@keyframes lvfade{0%,85%{opacity:1}100%{opacity:0}}
+@media (min-width:520px){h1{font-size:40px}.grade{gap:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="neve"></canvas>
+<canvas id="confete"></canvas>
+<div id="faixaTeste" class="faixa-teste oculto"></div>
+
+<main class="app">
+  <header>
+    <span class="selo">Evento de Natal · 1º a 25 de dezembro</span>
+    <h1>Calendário do Advento <em>da 100zinho</em></h1>
+    <p class="sub">Uma caixa de presente por dia. Abra todo dia, mantenha sua sequência e concorra a cotas bônus e prêmios.</p>
+  </header>
+
+  <!-- CADASTRO -->
+  <section id="telaCadastro" class="frame glow" style="margin-top:16px">
+    <div id="formCadastro" class="form">
+      <label>Seu nome
+        <input id="inNome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?" maxlength="60" required>
+      </label>
+      <label>Seu WhatsApp
+        <input id="inTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(81) 99999-9999" maxlength="16" required>
+      </label>
+      <label class="check"><input id="inAceite" type="checkbox"><span>Aceito receber novidades da 100zinho da Sorte no WhatsApp e concordo com o <a href="#" data-abre="regras" style="color:var(--ouro)">regulamento</a>.</span></label>
+      <p id="erroCadastro" class="erro" role="alert"></p>
+      <button class="btn" type="button" id="btnEntrar">Entrar no jogo</button>
+      <p class="mini">Seus dados são usados só para identificar você no jogo e entregar seus prêmios.</p>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section id="telaCalendario" class="oculto">
+    <div class="hud-row">
+      <div class="hud esq frame s glow"><button class="hb" type="button" data-abre="regras" aria-label="Menu">☰</button><button class="hl" type="button" data-abre="regras"><i>?</i>Como jogar</button><button class="som" type="button" id="btnSom" aria-label="Som">🔊</button></div>
+      <button class="hud saldo frame s glow" type="button" id="btnSaldo"><span class="coin">⭐</span><span><small>Prêmios</small><b id="hudPremios">0</b></span><a class="mais" id="hudMais" target="_blank" rel="noopener" aria-label="Comprar cotas">+</a></button>
+    </div>
+    <div class="nivel frame s glow">
+      <div class="lv" id="lvNum">1</div>
+      <div class="info"><small><span>Feliz Natal, <b id="olaNome" style="display:inline;font-size:10px;color:#fff">—</b></span><span id="xpTxt">0 XP</span></small>
+        <b id="lvNome">Visitante</b><div class="xpbar"><i id="xpBar"></i></div></div>
+      <span id="olaAv" hidden></span>
+    </div>
+    <p class="rotulo">Atividade recente</p>
+    <div class="recentes" id="recentes"></div>
+
+    <div id="avisoTopo"></div>
+
+    <p class="rotulo">Aumente seus bônus · sequência</p>
+    <div class="frame seq glow">
+      <div class="seq-top"><div class="chama" id="seqNum">0</div><b id="seqTexto">Sua sequência</b></div>
+      <div class="barra"><i id="seqBarra" style="width:0"></i></div>
+      <div class="marcos" id="seqMarcos"></div>
+    </div>
+
+    <p class="rotulo">Escolha sua caixa</p>
+    <div class="grade" id="grade" aria-label="Calendário de 25 caixas"></div>
+    <div class="legenda"><span>⭐ ganhou</span><span>✅ resgatado</span><span>❄️ sem prêmio</span><span>🔒 bloqueada</span><span>🟨 dia especial</span></div>
+
+    <p class="rotulo">Conquistas <span class="conq-cont" id="conqCont"></span></p>
+    <div class="conq" id="conq"></div>
+
+    <p class="rotulo">Missões de Natal · ganhe XP</p>
+    <div class="missoes" id="missoes"></div>
+
+    <p class="mini"><a href="#" data-abre="regras">Regulamento</a> · <button type="button" id="btnSair">Trocar número</button> · 100zinho da Sorte</p>
+  </section>
+</main>
+
+<!-- MODAL: ABRIR CAIXA -->
+<div id="modalAbrir" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="palco">
+    <div id="etapaToque">
+      <h3 id="tituloCaixa">Caixa do dia</h3>
+      <p>Toque no presente 3 vezes para abrir</p>
+      <div class="presente" id="presente" role="button" aria-label="Toque para abrir">
+        <div class="luz"></div>
+        <div class="corpo"><div class="fitav"></div></div>
+        <div class="tampa"><div class="fitav"></div><div class="laco"></div></div>
+      </div>
+      <div class="pedestal"><div class="plat"></div></div>
+      <div class="toques" id="toques"><i></i><i></i><i></i></div>
+    </div>
+    <div id="etapaResultado" class="resultado oculto"></div>
+  </div>
+</div>
+
+<!-- MODAL: REGRAS -->
+<div id="modalRegras" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="palco frame glow">
+    <h3>Como funciona</h3>
+    <ul class="regras">
+      <li>De <b>1º a 25 de dezembro</b>, uma nova caixa é liberada por dia, à meia-noite (horário de Brasília/Recife).</li>
+      <li>Cada pessoa pode abrir <b>uma caixa por dia</b>, só no próprio dia. Caixa não aberta no dia fica perdida.</li>
+      <li>Abrir em dias seguidos aumenta sua <b>sequência</b>. Sequências maiores liberam caixas com prêmios melhores.</li>
+      <li>Os dias <b>24 e 25</b> têm caixas douradas especiais.</li>
+      <li>Ganhou? Você recebe um <b>código</b>. Envie o código para o suporte da 100zinho pelo WhatsApp <b>usando o mesmo número cadastrado</b> para resgatar.</li>
+      <li>Cada caixa aberta dá <b>XP</b>. Prêmios raros, sequências e missões dão XP extra e sobem seu <b>nível</b>.</li>
+      <li>Prêmios limitados ao estoque do dia. Um cadastro por número de WhatsApp.</li>
+    </ul>
+    <button class="btn" type="button" data-fecha>Entendi</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — ajuste aqui
+   ========================================================= */
+const CONFIG = {
+  // Deixe vazio para rodar em MODO DEMONSTRAÇÃO (tudo salvo só no aparelho).
+  // Preencha para usar o Supabase (rode antes o arquivo advento.sql no projeto).
+  SUPABASE_URL: 'https://cfttucgknmfnozmtrmvl.supabase.co',
+  SUPABASE_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmdHR1Y2drbm1mbm96bXRybXZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEzMzg5NTcsImV4cCI6MjEwNjkxNDk1N30.yyjmRVQddI--h8M2O9--LBkFfzc-t5XLutt5WIJqqs4',            // chave publishable/anon (nunca a service_role)
+
+  ANO: 2026,                   // calendário de 1 a 25 de dezembro deste ano
+  DATA_TESTE: '2026-12-01',
+  DEMO_PREMIOS_FIXOS: {},      // só no modo demonstração: prêmio garantido em certos dias, ex.: { 1: 'R$ 200 de bônus' }
+  // só no modo demonstração: simula as bases (telefone sem 55, ou CPF só dígitos)
+  DEMO_BASE: { clubinho: ['81922223333', '11144477735'], cliente_ativo: ['81977776666'], cliente_inativo: ['81988887777', '12345678909'] },
+  DEMO_BONUS: { clubinho: 'R$ 50 de bônus', cliente_ativo: 'R$ 10 de bônus', novo: 'R$ 10 de bônus' },    // só vale no MODO DEMONSTRAÇÃO: dia simulado (mude na faixa preta do topo)
+  DIAS_ESPECIAIS: [24, 25],
+  MARCOS_SEQUENCIA: [3, 7, 14, 25],
+
+  WHATSAPP_SUPORTE: '5581997715846',          // suporte da 100zinho (55 + DDD + número)
+  LINK_COMPRA: 'https://100zinhodasorte.me',
+  LINK_VIP: 'https://100zinhowhatsapp.me',
+  LINK_JOGO: location.origin + location.pathname,
+};
+
+/* =========================================================
+   UTILITÁRIOS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const MODO_DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY;
+const soDigitos = s => (s || '').replace(/\D/g, '');
+const telCompleto = t => { t = soDigitos(t); return t.length <= 11 ? '55' + t : t; };
+function mascaraTel(v){
+  v = soDigitos(v).slice(0, 11);
+  if (v.length > 10) return `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  if (v.length > 6)  return `(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;
+  if (v.length > 2)  return `(${v.slice(0,2)}) ${v.slice(2)}`;
+  return v;
+}
+function mascaraCpf(v){
+  v = soDigitos(v).slice(0, 11);
+  return v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+}
+function cpfValido(c){
+  c = soDigitos(c); if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  for (const n of [9, 10]){ let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); if ((s * 10 % 11) % 10 !== +c[n]) return false; }
+  return true;
+}
+function variantesTel(t){
+  let d = soDigitos(t); if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
+  if (d.length === 11 && d[2] === '9') return [d, d.slice(0, 2) + d.slice(3)];
+  if (d.length === 10) return [d, d.slice(0, 2) + '9' + d.slice(2)];
+  return [d];
+}
+function demoIdentificar(tel, cpf){
+  const v = variantesTel(tel), c = soDigitos(cpf), B = CONFIG.DEMO_BASE;
+  for (const seg of ['clubinho', 'cliente_ativo', 'cliente_inativo']) if (v.some(x => B[seg].includes(x)) || (c && B[seg].includes(c))) return seg;
+  return 'novo';
+}
+function toast(msg){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Data de hoje em Recife (UTC-3). Em teste: ?data=2026-12-05 */
+let DATA_SIM = params.get('data') || (MODO_DEMO ? CONFIG.DATA_TESTE : '') || '';
+function dataRecife(){
+  const forc = DATA_SIM;
+  if (forc && /^\d{4}-\d{2}-\d{2}$/.test(forc)) return forc;
+  const d = new Date(Date.now() - 3 * 3600e3);
+  return d.toISOString().slice(0, 10);
+}
+/* Retorna {fase:'antes'|'durante'|'depois', dia, faltam} */
+function faseHoje(){
+  const hoje = dataRecife();
+  const ini = `${CONFIG.ANO}-12-01`, fim = `${CONFIG.ANO}-12-25`;
+  if (hoje < ini){
+    const faltam = Math.round((new Date(ini) - new Date(hoje)) / 864e5);
+    return { fase: 'antes', dia: 0, faltam };
+  }
+  if (hoje > fim) return { fase: 'depois', dia: 26, faltam: 0 };
+  return { fase: 'durante', dia: +hoje.slice(8, 10), faltam: 0 };
+}
+
+/* =========================================================
+   API — Supabase (RPC) ou demonstração local
+   ========================================================= */
+async function rpc(fn, body){
+  const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${CONFIG.SUPABASE_KEY}` },
+    body: JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || 'erro');
+  return j;
+}
+
+const demo = {
+  chave: t => 'advento100z_' + t,
+  ler(t){ try { return JSON.parse(localStorage.getItem(this.chave(t))) || {}; } catch { return {}; } },
+  gravar(t, v){ try { localStorage.setItem(this.chave(t), JSON.stringify(v)); } catch {} },
+};
+
+function marcarResgatado(dia){
+  const a = ABERTURAS.find(x => x.dia === dia); if (!a) return;
+  a.resgatado = true;
+  try { const k = 'advento100z_resg_' + USER.tel; const l = JSON.parse(localStorage.getItem(k) || '[]'); if (!l.includes(dia)) l.push(dia); localStorage.setItem(k, JSON.stringify(l)); } catch {}
+}
+function aplicarResgatesLocais(){
+  try { const l = JSON.parse(localStorage.getItem('advento100z_resg_' + USER.tel) || '[]'); ABERTURAS.forEach(a => { if (l.includes(a.dia)) a.resgatado = true; }); } catch {}
+}
+const iconePremio = a => a.resgatado ? '✅' : '⭐';
+
+const API = {
+  async cadastrar(tel, nome, cpf){
+    if (MODO_DEMO){
+      const d = demo.ler(tel); d.nome = nome; d.aberturas ||= [];
+      if (!d.aberturas.some(a => a.boas_vindas)) d.segmento = demoIdentificar(tel, cpf);
+      demo.gravar(tel, d);
+      return { segmento: d.segmento, bonus: CONFIG.DEMO_BONUS[d.segmento] || null, bonus_entregue: d.aberturas.some(a => a.boas_vindas) };
+    }
+    return rpc('advent_cadastrar', { p_telefone: tel, p_nome: nome, p_cpf: cpf || null });
+  },
+  async estado(tel){
+    if (MODO_DEMO){ const d = demo.ler(tel); return { segmento: d.segmento, aberturas: d.aberturas || [] }; }
+    return rpc('advent_estado', { p_telefone: tel });
+  },
+  async abrir(tel, nome, dia){
+    if (MODO_DEMO){
+      const d = demo.ler(tel); d.aberturas ||= [];
+      const ja = d.aberturas.find(a => a.dia === dia); if (ja) return ja;
+      if (!d.aberturas.length && CONFIG.DEMO_BONUS[d.segmento]){
+        const ab = { dia, rotulo: CONFIG.DEMO_BONUS[d.segmento], codigo: 'NATAL-' + Math.random().toString(36).slice(2, 8).toUpperCase(), sequencia: 1, boas_vindas: true };
+        d.aberturas.push(ab); demo.gravar(tel, d); return ab;
+      }
+      const seq = sequenciaAte(d.aberturas.map(a => a.dia).concat(dia), dia);
+      const especial = CONFIG.DIAS_ESPECIAIS.includes(dia);
+      const r = Math.random();
+      let rotulo = null;
+      const marco = { 3: '2 cotas bônus (sequência de 3)', 7: '5 cotas bônus (sequência de 7)', 14: '10 cotas bônus (sequência de 14)', 25: '25 cotas bônus (sequência perfeita)' };
+      if (CONFIG.DEMO_PREMIOS_FIXOS?.[dia]) rotulo = CONFIG.DEMO_PREMIOS_FIXOS[dia];
+      else if (marco[seq]) rotulo = marco[seq];
+      else if (especial && r < .6) rotulo = r < .2 ? '10 cotas bônus' : '3 cotas bônus';
+      else if (r < .18) rotulo = '1 cota bônus';
+      else if (r < .32) rotulo = 'Cupom de 10% na próxima compra';
+      const ab = { dia, rotulo, codigo: rotulo ? 'NATAL-' + Math.random().toString(36).slice(2, 8).toUpperCase() : null, sequencia: seq };
+      d.aberturas.push(ab); demo.gravar(tel, d); return ab;
+    }
+    // No Supabase, o servidor decide o dia e o prêmio (não dá para burlar pela página).
+    const p = { p_telefone: tel, p_nome: nome, p_cpf: USER.cpf || null };
+    if (DATA_SIM) p.p_data_teste = dataRecife(); // só funciona se o modo teste estiver ligado no banco
+    return rpc('advent_abrir', p);
+  },
+};
+
+/* Sequência de dias seguidos terminando em `ate` */
+function sequenciaAte(dias, ate){
+  const s = new Set(dias); let n = 0;
+  for (let d = ate; d >= 1 && s.has(d); d--) n++;
+  return n;
+}
+
+/* =========================================================
+   ESTADO E TELAS
+   ========================================================= */
+let USER = null;           // {tel, nome}
+let ABERTURAS = [];        // [{dia, rotulo, codigo}]
+
+function salvarSessao(){ try { localStorage.setItem('advento100z_sessao', JSON.stringify(USER)); } catch {} }
+function lerSessao(){ try { return JSON.parse(localStorage.getItem('advento100z_sessao')); } catch { return null; } }
+
+async function entrar(){
+  $('#telaCadastro').classList.add('oculto');
+  $('#telaCalendario').classList.remove('oculto');
+  $('#olaNome').textContent = USER.nome.split(' ')[0];
+  $('#olaAv').textContent = (USER.nome.trim()[0] || '🎅').toUpperCase();
+  try {
+    const est = await API.estado(USER.tel);
+    ABERTURAS = est.aberturas || []; aplicarResgatesLocais();
+    if (est.segmento){ USER.segmento = est.segmento; USER.bonus = MODO_DEMO ? (CONFIG.DEMO_BONUS[est.segmento] || null) : USER.bonus; salvarSessao(); }
+  }
+  catch { toast('Sem conexão. Tente de novo em instantes.'); ABERTURAS = []; }
+  render();
+}
+
+function render(){
+  const { fase, dia: hoje, faltam } = faseHoje();
+  const abertas = new Map(ABERTURAS.map(a => [a.dia, a]));
+
+  // aviso no topo
+  const av = $('#avisoTopo');
+  const msg = (cls, n, t) => `<div class="aviso frame s ${cls}"><span class="n">${n}</span><span>${t}</span></div>`;
+  if (fase === 'antes'){
+    av.innerHTML = `<div class="hero"><div class="big">${faltam}</div><div class="big-l">${faltam === 1 ? 'dia' : 'dias'} para a 1ª caixa</div>
+      <div class="stage"><div class="raio"></div><span class="gift-g roxo"><i></i></span><div class="plat"></div></div></div>
+      ${msg('', '🔔', 'Você já está cadastrado! Entre no Grupo VIP para ser avisado quando abrir.')}`;
+  } else if (fase === 'depois'){
+    av.innerHTML = msg('', '🎅', 'O Calendário do Advento acabou. Obrigado por jogar com a 100zinho!');
+  } else if (abertas.has(hoje) && hoje < 25){
+    av.innerHTML = `<div class="hero"><div class="big relogio" id="relogio">--:--:--</div><div class="big-l">Próxima caixa (${hoje + 1}) em</div>
+      <div class="stage travado"><div class="raio"></div><span class="gift-g roxo"><i></i></span><span class="cad">🔒</span><div class="plat"></div></div></div>
+      ${msg('', '✅', 'Caixa de hoje aberta! Volte amanhã para não perder a sequência.')}`;
+  } else if (abertas.has(hoje)){
+    av.innerHTML = msg('', '🎄', 'Você abriu a última caixa! Feliz Natal da 100zinho!');
+  } else {
+    const esp = CONFIG.DIAS_ESPECIAIS.includes(hoje);
+    av.innerHTML = `<div class="hero"><div class="big">${hoje}</div><div class="big-l">${esp ? 'caixa dourada · dia especial' : 'caixa do dia · dezembro'}</div>
+      <div class="stage"><div class="raio"></div><span class="gift-g ${esp ? 'ouro' : ''}"><i></i></span><div class="plat"></div></div>
+      <button class="btn" type="button" id="btnAbrirHoje">Abrir caixa</button></div>`;
+    $('#btnAbrirHoje').onclick = () => abrirModalCaixa(hoje);
+  }
+  $('#hudPremios').textContent = ABERTURAS.filter(a => a.rotulo).length;
+  iniciarRelogio();
+
+  // sequência
+  const ref = fase === 'durante' ? (abertas.has(hoje) ? hoje : hoje - 1) : (fase === 'depois' ? 25 : 0);
+  const seq = ref > 0 ? sequenciaAte([...abertas.keys()], ref) : 0;
+  $('#seqNum').textContent = '🔥 ' + seq;
+  const prox = CONFIG.MARCOS_SEQUENCIA.find(m => m > seq);
+  $('#seqTexto').textContent = seq === 0 ? 'Comece sua sequência' :
+    prox ? `${seq === 1 ? '1º dia da sequência' : 'dias seguidos'} · ${prox - seq === 1 ? 'falta 1' : 'faltam ' + (prox - seq)} para o próximo bônus` : `${seq} dias seguidos! Sequência perfeita 🏆`;
+  const max = CONFIG.MARCOS_SEQUENCIA.at(-1);
+  $('#seqBarra').style.width = Math.min(100, seq / max * 100) + '%';
+  $('#seqMarcos').innerHTML = CONFIG.MARCOS_SEQUENCIA.map(m => `<span class="${seq >= m ? 'ok' : ''}"><em>x${m}</em>${m} dias seguidos<br><u>${seq >= m ? 'Liberado' : 'Faltam ' + (m - seq)}</u></span>`).join('');
+
+  // grade
+  const cores = ['', 'roxo', 'azul'];
+  $('#grade').innerHTML = Array.from({ length: 25 }, (_, i) => {
+    const d = i + 1, ab = abertas.get(d);
+    const esp = CONFIG.DIAS_ESPECIAIS.includes(d);
+    let cls = 'caixa', conteudo = `<span class="gift-g ${esp ? 'ouro' : cores[(d * 7) % 3]}"><i></i></span>`, rot = `Caixa ${d}`;
+    if (esp) cls += ' especial';
+    if (ab){ cls += ' aberta' + (ab.rotulo ? '' : ' vazia'); conteudo = `<span class="ic">${ab.rotulo ? iconePremio(ab) : '❄️'}</span>`; rot += ab.rotulo ? ': ' + ab.rotulo : ': sem prêmio'; }
+    else if (fase === 'durante' && d === hoje){ cls += ' hoje'; rot += ': abrir agora'; }
+    else if (fase === 'antes' || (fase === 'durante' && d > hoje)){ cls += ' futuro'; rot += ': bloqueada'; }
+    else { cls += ' perdido'; rot += ': perdida'; }
+    return `<button class="${cls}" data-dia="${d}" aria-label="${esc(rot)}"><span class="n">${d}</span>${conteudo}</button>`;
+  }).join('');
+
+  // missões
+  const ganhos = ABERTURAS.filter(a => a.rotulo).length;
+  $('#missoes').innerHTML = `
+    <a class="missao ${missFeita('compra') ? 'feita' : ''}" data-miss="compra" href="${CONFIG.LINK_COMPRA}" target="_blank" rel="noopener">
+      <span class="ic">🎟️</span><span class="tx"><b>Cotas de Natal</b><small>Concorra nos sorteios do dia</small></span><span class="xp">+50 XP</span></a>
+    <a class="missao m2 ${missFeita('vip') ? 'feita' : ''}" data-miss="vip" href="${CONFIG.LINK_VIP}" target="_blank" rel="noopener">
+      <span class="ic">💬</span><span class="tx"><b>Grupo VIP</b><small>Aviso de caixa nova todo dia</small></span><span class="xp">+50 XP</span></a>
+    <button class="missao m3 ${missFeita('indicar') ? 'feita' : ''}" data-miss="indicar" type="button" id="btnIndicar">
+      <span class="ic">🤝</span><span class="tx"><b>Chame um amigo</b><small>Mande o link do calendário</small></span><span class="xp">+50 XP</span></button>
+    ${ganhos ? `<button class="missao m4" type="button" id="btnMeusPremios">
+      <span class="ic">⭐</span><span class="tx"><b>Meus prêmios (${ganhos})</b><small>${ABERTURAS.filter(a => a.rotulo && !a.resgatado).length ? 'Prêmio para resgatar!' : 'Todos resgatados ✅'}</small></span></button>` : `<div class="missao m4" style="opacity:.55;cursor:default"><span class="ic">⭐</span><span class="tx"><b>Meus prêmios</b><small>Abra caixas para ganhar</small></span></div>`}`;
+  $('#btnIndicar').onclick = () => { compartilhar(); concluirMissao('indicar'); };
+  document.querySelectorAll('a.missao[data-miss]').forEach(a => a.addEventListener('click', () => concluirMissao(a.dataset.miss)));
+  renderGamificacao();
+  const mp = $('#btnMeusPremios'); if (mp) mp.onclick = meusPremios;
+}
+
+/* =========================================================
+   GAMIFICAÇÃO: XP, NÍVEL, CONQUISTAS, RARIDADE, SONS
+   ========================================================= */
+const NIVEIS = [[0,'Visitante'],[200,'Duende'],[500,'Elfo'],[900,'Rena'],[1400,'Trenó Turbo'],[2000,'Noel de Prata'],[2800,'Noel de Ouro'],[3800,'Lenda do Natal']];
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const missKey = () => 'advento100z_miss_' + (USER?.tel || '');
+const missFeita = m => lsGet(missKey(), []).includes(m);
+function concluirMissao(m){
+  const l = lsGet(missKey(), []); if (l.includes(m)) return;
+  l.push(m); lsSet(missKey(), l); som('xp'); toast('+50 XP · missão concluída!'); setTimeout(render, 300);
+}
+function raridade(rotulo){
+  if (!rotulo) return null;
+  const t = rotulo.toLowerCase();
+  if (/r\$|25 cotas|perfeita|10 cotas/.test(t)) return 'lendario';
+  if (/5 cotas|dourada|3 cotas/.test(t)) return 'epico';
+  if (/cota/.test(t)) return 'raro';
+  return 'comum';
+}
+const NOME_RAR = { comum: 'Comum', raro: 'Raro', epico: 'Épico', lendario: 'Lendário' };
+const COR_RAR = { comum: '#5b8cff', raro: '#46e07a', epico: '#e84dff', lendario: '#ffc93c' };
+function maiorSequencia(){
+  const dias = new Set(ABERTURAS.map(a => a.dia)); let max = 0, cur = 0;
+  for (let d = 1; d <= 25; d++){ cur = dias.has(d) ? cur + 1 : 0; max = Math.max(max, cur); }
+  return max;
+}
+function calcXP(){
+  const premios = ABERTURAS.filter(a => a.rotulo);
+  const bonusRar = { comum: 30, raro: 60, epico: 120, lendario: 250 };
+  let xp = ABERTURAS.length * 100 + premios.reduce((s, a) => s + bonusRar[raridade(a.rotulo)], 0);
+  const ms = maiorSequencia(); CONFIG.MARCOS_SEQUENCIA.forEach(m => { if (ms >= m) xp += m * 20; });
+  xp += lsGet(missKey(), []).length * 50;
+  return xp;
+}
+function nivelDe(xp){
+  let i = 0; while (i + 1 < NIVEIS.length && xp >= NIVEIS[i + 1][0]) i++;
+  const prox = NIVEIS[i + 1];
+  return { n: i + 1, nome: NIVEIS[i][1], base: NIVEIS[i][0], prox: prox ? prox[0] : null };
+}
+const CONQUISTAS = [
+  ['primeira', '🎁', 'Primeira caixa', () => ABERTURAS.length >= 1],
+  ['seq3', '🔥', '3 dias seguidos', () => maiorSequencia() >= 3],
+  ['seq7', '⚡', '7 dias seguidos', () => maiorSequencia() >= 7],
+  ['seq14', '👑', '14 dias seguidos', () => maiorSequencia() >= 14],
+  ['sorte', '⭐', 'Primeiro prêmio', () => ABERTURAS.some(a => a.rotulo)],
+  ['colec', '💎', '3 prêmios', () => ABERTURAS.filter(a => a.rotulo).length >= 3],
+  ['lenda', '🏆', 'Prêmio lendário', () => ABERTURAS.some(a => raridade(a.rotulo) === 'lendario')],
+  ['emb', '🤝', 'Chamou amigo', () => missFeita('indicar')],
+];
+function renderGamificacao(){
+  const xp = calcXP(), lv = nivelDe(xp);
+  const k = 'advento100z_nivel_' + USER.tel, antigo = lsGet(k, null);
+  $('#lvNum').textContent = lv.n; $('#lvNome').textContent = `Nível ${lv.n} · ${lv.nome}`;
+  $('#xpTxt').textContent = lv.prox ? `${xp} / ${lv.prox} XP` : `${xp} XP · MÁX`;
+  requestAnimationFrame(() => $('#xpBar').style.width = (lv.prox ? (xp - lv.base) / (lv.prox - lv.base) * 100 : 100) + '%');
+  if (antigo !== null && lv.n > antigo) levelUp(lv);
+  lsSet(k, lv.n);
+  // conquistas
+  const kc = 'advento100z_conq_' + USER.tel, vistas = lsGet(kc, null);
+  const on = CONQUISTAS.filter(c => c[3]()).map(c => c[0]);
+  $('#conq').innerHTML = CONQUISTAS.map(c => `<div class="badge ${on.includes(c[0]) ? 'on' : ''}"><span class="e">${c[1]}</span><b>${c[2]}</b></div>`).join('');
+  $('#conqCont').textContent = `${on.length}/${CONQUISTAS.length}`;
+  if (vistas) on.filter(c => !vistas.includes(c)).forEach((c, i) => setTimeout(() => { som('xp'); toast('🏅 Conquista: ' + CONQUISTAS.find(x => x[0] === c)[2]); }, 2600 + i * 2500));
+  lsSet(kc, on);
+  // atividade recente
+  const ult = [...ABERTURAS].sort((a, b) => b.dia - a.dia).slice(0, 5);
+  $('#recentes').innerHTML = ult.length ? ult.map(a => { const r = raridade(a.rotulo) || 'vazio';
+    return `<div class="r ${r}" title="Caixa ${a.dia}">${a.rotulo ? iconePremio(a) : '❄️'}<b>${a.rotulo ? NOME_RAR[r] : 'Dia ' + a.dia}</b></div>`; }).join('')
+    : '<span class="vaz">Suas caixas abertas aparecem aqui</span>';
+}
+function levelUp(lv){
+  som('level');
+  const d = document.createElement('div'); d.className = 'levelup';
+  d.innerHTML = `<div><small>LEVEL UP!</small><b>Nível ${lv.n}</b><span>${lv.nome}</span></div>`;
+  document.body.appendChild(d); confete(); setTimeout(() => d.remove(), 2500);
+}
+// contagem regressiva até a próxima caixa (meia-noite de Recife)
+let timerRelogio = null;
+function iniciarRelogio(){
+  clearInterval(timerRelogio);
+  const el = $('#relogio'); if (!el) return;
+  const tick = () => {
+    const agora = Date.now() - 3 * 3600e3, d = new Date(agora);
+    const fim = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+    let r = Math.max(0, Math.floor((fim - agora) / 1000));
+    const h = String(Math.floor(r / 3600)).padStart(2, '0'), m = String(Math.floor(r % 3600 / 60)).padStart(2, '0'), s = String(r % 60).padStart(2, '0');
+    el.textContent = `${h}:${m}:${s}`;
+  };
+  tick(); timerRelogio = setInterval(tick, 1000);
+}
+// sons (Web Audio, sem arquivos)
+let SOM = lsGet('advento100z_som', true), AC = null;
+function som(tipo){
+  if (!SOM) return;
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)();
+    const seq = { tap: [[520, .06]], abrir: [[392, .08], [523, .08], [659, .08], [784, .16]], ganhar: [[659, .1], [784, .1], [988, .1], [1319, .3]],
+      vazio: [[330, .12], [262, .2]], xp: [[880, .06], [1175, .1]], level: [[523, .1], [659, .1], [784, .1], [1047, .1], [1319, .35]] }[tipo] || [];
+    let t = AC.currentTime;
+    seq.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .9; });
+  } catch {}
+}
+
+/* =========================================================
+   ABRIR CAIXA
+   ========================================================= */
+let toquesFeitos = 0, abrindo = false, diaAtual = 0, resultadoPromise = null;
+
+function abrirModalCaixa(dia){
+  diaAtual = dia; toquesFeitos = 0; abrindo = false;
+  const especial = CONFIG.DIAS_ESPECIAIS.includes(dia);
+  $('#tituloCaixa').textContent = especial ? `🌟 Caixa dourada do dia ${dia}` : `Caixa do dia ${dia}`;
+  const p = $('#presente'); p.className = 'presente' + (especial ? ' especial' : '');
+  [...$('#toques').children].forEach(i => i.classList.remove('on'));
+  $('#etapaToque').classList.remove('oculto');
+  $('#etapaResultado').classList.add('oculto');
+  $('#modalAbrir').classList.remove('oculto');
+  // já pede o resultado ao servidor enquanto a pessoa toca
+  resultadoPromise = API.abrir(USER.tel, USER.nome, dia).catch(e => ({ erro: e.message }));
+}
+
+$('#presente').addEventListener('click', async () => {
+  if (abrindo) return;
+  const p = $('#presente');
+  p.classList.remove('balanca'); void p.offsetWidth; p.classList.add('balanca'); som('tap');
+  if (navigator.vibrate) navigator.vibrate(30);
+  $('#toques').children[toquesFeitos].classList.add('on');
+  toquesFeitos++;
+  if (toquesFeitos < 3) return;
+  abrindo = true;
+  const r = await resultadoPromise;
+  if (r.erro){
+    $('#modalAbrir').classList.add('oculto');
+    toast(r.erro.includes('fora_do_periodo') ? 'Essa caixa ainda não está liberada.' : 'Não conseguimos abrir agora. Tente de novo.');
+    return;
+  }
+  const rar = raridade(r.rotulo);
+  p.style.setProperty('--rar', rar ? COR_RAR[rar] : '#5b6bb0'); p.classList.add('revelando'); som('abrir');
+  setTimeout(() => { p.classList.remove('revelando'); p.classList.add('aberto'); }, 650);
+  if (navigator.vibrate) navigator.vibrate([40, 60, 120]);
+  const xpAntes = calcXP();
+  if (!ABERTURAS.find(a => a.dia === r.dia)) ABERTURAS.push(r);
+  setTimeout(() => { if (r.rotulo){ confete(); som('ganhar'); } else som('vazio'); mostrarResultado(r, false, calcXP() - xpAntes); render(); }, 1400);
+});
+
+function mostrarResultado(r, soVer, xpGanho){
+  $('#modalAbrir').classList.remove('oculto');
+  $('#etapaToque').classList.add('oculto');
+  const box = $('#etapaResultado'); box.classList.remove('oculto');
+  if (r.rotulo){
+    const msg = encodeURIComponent(`Olá! Ganhei no Calendário do Advento da 100zinho 🎄\nPrêmio: ${r.rotulo}\nCódigo: ${r.codigo}\nNome: ${USER.nome}`);
+    box.innerHTML = `
+      <p style="font-size:44px">🎉</p>
+      ${raridade(r.rotulo) ? `<span class="raridade ${raridade(r.rotulo)}">${NOME_RAR[raridade(r.rotulo)]}</span>` : ''}
+      <h3>${soVer ? 'Seu prêmio' : 'Você ganhou!'}</h3>
+      ${xpGanho ? `<span class="xpfloat">+${xpGanho} XP</span>` : ''}
+      <div class="premio">${esc(r.rotulo)}</div>
+      ${r.resgatado
+        ? `<p class="selo-resg">✅ Código resgatado</p><p>Você já enviou este código para o suporte da 100zinho. É só aguardar a confirmação no WhatsApp.</p>`
+        : `<p>Caixa do dia ${r.dia}. Guarde o código e resgate pelo WhatsApp com o número cadastrado.</p>`}
+      <div class="codigo frame s ${r.resgatado ? 'usado' : ''}"><span id="txtCodigo">${esc(r.codigo)}</span><button type="button" id="btnCopiar">Copiar</button></div>
+      <div class="acoes">
+        <a class="btn ${r.resgatado ? 'fantasma' : 'verde'}" id="btnResgatar" href="https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${msg}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${r.resgatado ? 'Falar com o suporte de novo' : 'Resgatar no WhatsApp'}</a>
+        <button class="btn fantasma" type="button" id="btnCompart">Contar para os amigos</button>
+        <button class="btn fantasma" type="button" data-fecha>Voltar ao calendário</button>
+      </div>`;
+    $('#btnResgatar').addEventListener('click', () => {
+      if (r.resgatado) return;
+      marcarResgatado(r.dia); r.resgatado = true;
+      setTimeout(() => { mostrarResultado(r, true); render(); }, 400);
+    });
+    $('#btnCopiar').onclick = () => { navigator.clipboard?.writeText(r.codigo).then(() => toast('Código copiado!'), () => toast(r.codigo)); };
+    $('#btnCompart').onclick = compartilhar;
+  } else {
+    const ult = r.dia >= 25;
+    box.innerHTML = `
+      <p style="font-size:44px">❄️</p>
+      <h3>Não foi dessa vez</h3>
+      ${xpGanho ? `<span class="xpfloat">+${xpGanho} XP pela caixa aberta</span>` : ''}
+      <p>${ult ? 'Obrigado por jogar o calendário inteiro com a 100zinho! 🎅' : `Mas sua sequência continua valendo: <b>${r.sequencia || 1} ${r.sequencia > 1 ? 'dias' : 'dia'}</b>. Amanhã tem a caixa ${r.dia + 1}!`}</p>
+      <div class="acoes">
+        <a class="btn" href="${CONFIG.LINK_COMPRA}" target="_blank" rel="noopener" style="text-decoration:none;display:block">Tentar a sorte nos sorteios de hoje</a>
+        <a class="btn fantasma" href="${CONFIG.LINK_VIP}" target="_blank" rel="noopener" style="text-decoration:none;display:block">Me avise da caixa de amanhã</a>
+        <button class="btn fantasma" type="button" data-fecha>Voltar ao calendário</button>
+      </div>`;
+  }
+}
+
+function meusPremios(){
+  $('#modalAbrir').classList.remove('oculto');
+  $('#etapaToque').classList.add('oculto');
+  const box = $('#etapaResultado'); box.classList.remove('oculto');
+  const lista = ABERTURAS.filter(a => a.rotulo).sort((a, b) => a.dia - b.dia);
+  box.innerHTML = `<h3>⭐ Meus prêmios</h3>
+    <div class="lista-premios">${lista.map(a => `
+      <button type="button" class="item-premio frame s" data-dia="${a.dia}">
+        <span><b>${esc(a.rotulo)}</b><small>Caixa ${a.dia} · ${esc(a.codigo)}</small></span>
+        <em class="${a.resgatado ? 'ok' : ''}">${a.resgatado ? '✅ Resgatado' : 'Resgatar ›'}</em>
+      </button>`).join('')}</div>
+    <div class="acoes"><button class="btn fantasma" type="button" data-fecha>Voltar ao calendário</button></div>`;
+  box.querySelectorAll('.item-premio').forEach(b => b.onclick = () => mostrarResultado(ABERTURAS.find(a => a.dia === +b.dataset.dia), true));
+}
+
+async function compartilhar(){
+  const dados = { title: 'Calendário do Advento da 100zinho', text: 'Tô abrindo uma caixa de presente por dia até o Natal na 100zinho da Sorte 🎄 Vem jogar também:', url: CONFIG.LINK_JOGO };
+  if (navigator.share){ try { await navigator.share(dados); } catch {} }
+  else { window.open('https://wa.me/?text=' + encodeURIComponent(dados.text + ' ' + dados.url), '_blank'); }
+}
+
+/* =========================================================
+   EVENTOS
+   ========================================================= */
+$('#inTel').addEventListener('input', e => e.target.value = mascaraTel(e.target.value));
+
+async function enviarCadastro(){
+  const nome = $('#inNome').value.trim().replace(/\s+/g, ' ');
+  const tel = soDigitos($('#inTel').value);
+  const err = $('#erroCadastro'); err.textContent = '';
+  if (nome.length < 2) return err.textContent = 'Digite seu nome.';
+  if (tel.length < 10 || tel.length > 11) return err.textContent = 'Digite um WhatsApp válido com DDD.';
+  const cpf = '';
+  if (!$('#inAceite').checked) return err.textContent = 'Marque a caixinha de aceite para continuar.';
+  const btn = $('#btnEntrar'); btn.disabled = true;
+  try {
+    USER = { tel: telCompleto(tel), nome, cpf: cpf || null };
+    const r = await API.cadastrar(USER.tel, nome, USER.cpf);
+    USER.segmento = r?.segmento || null; USER.bonus = r?.bonus || null;
+    salvarSessao(); entrar();
+  } catch { err.textContent = 'Não foi possível entrar agora. Tente de novo.'; }
+  finally { btn.disabled = false; }
+}
+$('#btnEntrar').addEventListener('click', enviarCadastro);
+['#inNome', '#inTel'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') enviarCadastro(); }));
+
+$('#btnSair').onclick = () => { try { localStorage.removeItem('advento100z_sessao'); } catch {} USER = null; location.reload(); };
+
+$('#grade').addEventListener('click', e => {
+  const b = e.target.closest('.caixa'); if (!b) return;
+  const d = +b.dataset.dia, ab = ABERTURAS.find(a => a.dia === d);
+  if (ab) return mostrarResultado(ab, true);
+  if (b.classList.contains('hoje')) return abrirModalCaixa(d);
+  if (b.classList.contains('futuro')) return toast(`A caixa ${d} abre em ${d} de dezembro 🔒`);
+  if (b.classList.contains('perdido')) return toast('Essa caixa ficou para trás ❄️');
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-fecha]')) document.querySelectorAll('.modal').forEach(m => m.classList.add('oculto'));
+  const a = e.target.closest('[data-abre="regras"]'); if (a){ e.preventDefault(); $('#modalRegras').classList.remove('oculto'); }
+});
+
+/* =========================================================
+   NEVE E CONFETE
+   ========================================================= */
+(function neve(){
+  const c = $('#neve'), x = c.getContext('2d'); let W, H, f = [];
+  const tam = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  tam(); addEventListener('resize', tam);
+  const n = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.min(70, Math.round(innerWidth / 8));
+  for (let i = 0; i < n; i++) f.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + .6, v: Math.random() * .6 + .3, o: Math.random() * 6 });
+  (function loop(t){
+    x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(200,215,255,.7)';
+    for (const p of f){ p.y += p.v; p.x += Math.sin(t / 1500 + p.o) * .3; if (p.y > H) { p.y = -5; p.x = Math.random() * W; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+function confete(){
+  const c = $('#confete'), x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+  const cores = ['#c07bff', '#e84dff', '#5fd0ff', '#5bff8f', '#ffffff'];
+  const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 14, vy: Math.random() * -14 - 4, g: .35, s: Math.random() * 7 + 4, c: cores[Math.random() * 5 | 0], r: Math.random() * 6, vr: (Math.random() - .5) * .3 }));
+  let fr = 0;
+  (function loop(){
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of ps){ p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (++fr < 150) requestAnimationFrame(loop); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+$('#btnSom').textContent = SOM ? '🔊' : '🔇';
+$('#btnSom').onclick = () => { SOM = !SOM; lsSet('advento100z_som', SOM); $('#btnSom').textContent = SOM ? '🔊' : '🔇'; som('tap'); };
+$('#hudMais').href = CONFIG.LINK_COMPRA;
+$('#hudMais').addEventListener('click', () => concluirMissao('compra'));
+$('#hudMais').addEventListener('click', e => e.stopPropagation());
+$('#btnSaldo').addEventListener('click', () => ABERTURAS.some(a => a.rotulo) ? meusPremios() : toast('Abra caixas para ganhar prêmios ⭐'));
+
+/* =========================================================
+   INÍCIO
+   ========================================================= */
+if (MODO_DEMO || DATA_SIM){
+  const f = $('#faixaTeste'); f.classList.remove('oculto');
+  const opts = [`${CONFIG.ANO}-11-30`].concat(Array.from({ length: 25 }, (_, i) => `${CONFIG.ANO}-12-${String(i + 1).padStart(2, '0')}`), [`${CONFIG.ANO}-12-26`]);
+  const hoje = dataRecife();
+  if (!opts.includes(hoje)) opts.unshift(hoje);
+  const rot = d => d.slice(8) + '/' + d.slice(5, 7);
+  f.innerHTML = `${MODO_DEMO ? 'DEMONSTRAÇÃO' : 'TESTE'} · simular dia:
+    <select id="selData">${opts.map(d => `<option value="${d}" ${d === hoje ? 'selected' : ''}>${rot(d)}</option>`).join('')}</select>
+    ${MODO_DEMO ? '<button type="button" id="btnZerar">Zerar teste</button>' : ''}`;
+  $('#selData').onchange = e => { DATA_SIM = e.target.value; if (USER) entrar(); };
+  const z = $('#btnZerar');
+  if (z) z.onclick = () => { if (USER) demo.gravar(USER.tel, { nome: USER.nome, aberturas: [] }); ABERTURAS = []; if (USER) entrar(); toast('Teste zerado'); };
+}
+USER = lerSessao();
+if (USER && USER.tel) entrar();
+</script>
+</body>
+</html>
