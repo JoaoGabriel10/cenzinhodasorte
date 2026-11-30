@@ -482,6 +482,20 @@ section[id]{scroll-margin-top:96px}
 @media (max-width:420px){.nb-cta{display:none}.natal-banner .nb::before{content:"›";position:absolute;right:12px;font-size:30px;font-weight:900;color:var(--ouro)}.nb-txt{padding-right:16px}}
 @media (prefers-reduced-motion:reduce){.nb-gift,.natal-banner .nb::after,.nb-cta{animation:none}}
 @media (prefers-reduced-motion:reduce){.menu a.m-natal,.barra a.b-natal::after{animation:none}}
+/* Natal dentro do popup */
+.pop .pop-natal{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 8px;border-radius:14px;text-decoration:none;color:#fff;text-align:left;
+  background:radial-gradient(160px 90px at 12% 50%,rgba(176,107,255,.55),transparent 70%),linear-gradient(100deg,#1b1677,#0b1150 55%,#4a0f2e);
+  box-shadow:0 0 0 1.5px rgba(255,201,60,.65),0 0 18px rgba(123,61,255,.4)}
+.pop .pop-natal::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:nbBrilho 3.2s ease-in-out infinite}
+.pop .pop-natal .nb-gift{width:40px;height:40px}
+.pop .pop-natal .nb-gift i::before,.pop .pop-natal .nb-gift i::after{border-width:3px}
+.pop .pn-txt{flex:1;min-width:0;line-height:1.2}
+.pop .pn-txt b{display:block;font-family:var(--f-display);font-weight:900;font-size:13px;white-space:nowrap;text-transform:uppercase}
+.pop .pn-txt b em{font-style:italic;color:#d9b8ff}
+.pop .pn-txt small{display:block;font-size:11.5px;color:#c4ccff;font-weight:600}
+.pop .pn-txt small span{color:var(--ouro);font-weight:800}
+.pop .pn-seta{flex:none;font-size:26px;font-weight:900;color:var(--ouro);line-height:1}
+@media (prefers-reduced-motion:reduce){.pop .pop-natal::after{animation:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Q78EJZXHQ"></script>
@@ -807,6 +821,11 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
       <p class="pop-rot">Sorteio <span class="quando" data-quando>hoje</span></p>
       <div class="relogio" data-relogio aria-label="Tempo até o próximo sorteio"><span class="u"><b data-d>00</b><small>DIAS</small></span><i>:</i><span class="u"><b data-h>00</b><small>HORAS</small></span><i>:</i><span class="u"><b data-m>00</b><small>MIN</small></span><i>:</i><span class="u"><b data-s>00</b><small>SEG</small></span></div>
       <a class="btn-comprar" data-link-principal href="https://www.100zinhodasorte.me/ref/instagram-diarios-jg">Garantir meus números</a>
+      <a class="pop-natal" href="/natal/" aria-label="Calendário do Advento da 100zinho: abrir minha caixa grátis">
+        <span class="nb-gift" aria-hidden="true"><i></i></span>
+        <span class="pn-txt"><b>🎄 Calendário do <em>Advento</em></b><small><span data-pn-tag>Começa 1º/12</span> · caixa grátis todo dia</small></span>
+        <span class="pn-seta" aria-hidden="true">›</span>
+      </a>
       <button class="depois" type="button" data-fechar-pop>Agora não</button>
     </div>
   </div>
@@ -1157,6 +1176,9 @@ const Ganh=(function(){
 var t=document.querySelector('[data-nb-tag]'),c=document.querySelector('[data-nb-cta]'),b=document.querySelector('.natal-banner');if(!b)return;
 if(m===12&&d<=25){t.textContent='Caixa '+d+' liberada!';c.textContent='Abrir';}
 else if(m===11){var f=Math.ceil((Date.UTC(y,11,1)-Date.UTC(y,10,d))/864e5);t.textContent='Começa em '+f+(f===1?' dia':' dias');c.textContent='Garantir';}
-else b.hidden=true;})();</script>
+else b.hidden=true;
+var pn=document.querySelector('.pop-natal'),pt=document.querySelector('[data-pn-tag]');
+if(pn){if(m===12&&d<=25)pt.textContent='Caixa '+d+' liberada hoje!';else if(m===11)pt.textContent='Começa em '+(Math.ceil((Date.UTC(y,11,1)-Date.UTC(y,10,d))/864e5))+(d===30?' dia':' dias');else pn.remove();}
+})();</script>
 </body>
 </html>
