@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07103f">
-<title>Calendário do Advento da 100zinho</title>
+<title>Calendário do Advento 100zinho</title>
 <meta name="description" content="Abra uma caixa por dia, de 1º a 25 de dezembro, e concorra a prêmios da 100zinho da Sorte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,7 +295,7 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
 <main class="app">
   <header>
     <span class="selo">Evento de Natal · 1º a 25 de dezembro</span>
-    <h1>Calendário do Advento <em>da 100zinho</em></h1>
+    <h1>Calendário do Advento <em>100zinho</em></h1>
     <p class="sub">Uma caixa de presente por dia. Abra todo dia, mantenha sua sequência e concorra a cotas bônus e prêmios.</p>
   </header>
 
@@ -800,7 +800,7 @@ function mostrarResultado(r, soVer, xpGanho){
   $('#etapaToque').classList.add('oculto');
   const box = $('#etapaResultado'); box.classList.remove('oculto');
   if (r.rotulo){
-    const msg = encodeURIComponent(`Olá! Ganhei no Calendário do Advento da 100zinho 🎄\nPrêmio: ${r.rotulo}\nCódigo: ${r.codigo}\nNome: ${USER.nome}`);
+    const msg = encodeURIComponent(`Olá! Ganhei no Calendário do Advento 100zinho 🎄\nPrêmio: ${r.rotulo}\nCódigo: ${r.codigo}\nNome: ${USER.nome}`);
     box.innerHTML = `
       <p style="font-size:44px">🎉</p>
       ${raridade(r.rotulo) ? `<span class="raridade ${raridade(r.rotulo)}">${NOME_RAR[raridade(r.rotulo)]}</span>` : ''}
@@ -854,7 +854,7 @@ function meusPremios(){
 }
 
 async function compartilhar(){
-  const dados = { title: 'Calendário do Advento da 100zinho', text: 'Tô abrindo uma caixa de presente por dia até o Natal na 100zinho da Sorte 🎄 Vem jogar também:', url: CONFIG.LINK_JOGO };
+  const dados = { title: 'Calendário do Advento 100zinho', text: 'Tô abrindo uma caixa de presente por dia até o Natal na 100zinho da Sorte 🎄 Vem jogar também:', url: CONFIG.LINK_JOGO };
   if (navigator.share){ try { await navigator.share(dados); } catch {} }
   else { window.open('https://wa.me/?text=' + encodeURIComponent(dados.text + ' ' + dados.url), '_blank'); }
 }
