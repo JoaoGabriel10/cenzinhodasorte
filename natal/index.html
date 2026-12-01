@@ -371,6 +371,17 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
   </div>
 </div>
 
+<!-- MODAL: AVISO PERSONALIZADO (vem do banco) -->
+<div id="modalAviso" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="avisoTit">
+  <div class="palco frame glow" style="text-align:center">
+    <div style="font-size:44px;line-height:1;margin-bottom:6px">💬</div>
+    <h3 id="avisoTit"></h3>
+    <p id="avisoTxt" style="margin:8px 0 16px;color:#c4ccff;line-height:1.45"></p>
+    <a class="btn verde" id="avisoBtn" target="_blank" rel="noopener" style="text-decoration:none;display:block"></a>
+    <button class="btn fantasma" type="button" data-fecha style="margin-top:10px">Agora não</button>
+  </div>
+</div>
+
 <!-- MODAL: REGRAS -->
 <div id="modalRegras" class="modal oculto" role="dialog" aria-modal="true">
   <div class="palco frame glow">
@@ -514,6 +525,14 @@ const API = {
     }
     return rpc('advent_cadastrar', { p_telefone: tel, p_nome: nome, p_cpf: cpf || null });
   },
+  async aviso(tel){
+    if (MODO_DEMO) return null;
+    return rpc('advent_aviso', { p_telefone: tel });
+  },
+  async avisoVisto(tel, id){
+    if (MODO_DEMO) return;
+    return rpc('advent_aviso_visto', { p_telefone: tel, p_id: id });
+  },
   async estado(tel){
     if (MODO_DEMO){ const d = demo.ler(tel); return { segmento: d.segmento, aberturas: d.aberturas || [] }; }
     return rpc('advent_estado', { p_telefone: tel });
@@ -574,6 +593,21 @@ async function entrar(){
   }
   catch { toast('Sem conexão. Tente de novo em instantes.'); ABERTURAS = []; }
   render();
+  mostrarAviso();
+}
+
+async function mostrarAviso(){
+  try {
+    const a = await API.aviso(USER.tel);
+    if (!a || !a.id) return;
+    $('#avisoTit').textContent = a.titulo;
+    $('#avisoTxt').textContent = a.texto;
+    const b = $('#avisoBtn');
+    b.textContent = a.botao || 'Falar no WhatsApp';
+    b.href = `https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${encodeURIComponent(a.mensagem_wpp || '')}`;
+    b.onclick = () => { API.avisoVisto(USER.tel, a.id).catch(() => {}); $('#modalAviso').classList.add('oculto'); };
+    $('#modalAviso').classList.remove('oculto');
+  } catch {}
 }
 
 function render(){
@@ -869,12 +903,13 @@ async function enviarCadastro(){
   const tel = soDigitos($('#inTel').value);
   const err = $('#erroCadastro'); err.textContent = '';
   if (nome.length < 2) return err.textContent = 'Digite seu nome.';
-  if (tel.length < 10 || tel.length > 11) return err.textContent = 'Digite um WhatsApp válido com DDD.';
+  const telOk = (tel.length === 13 && tel.startsWith('55')) ? tel.slice(2) : tel;
+  if (!/^[1-9][1-9]9\d{8}$/.test(telOk)) return err.textContent = 'Confira seu WhatsApp: DDD + número com 9 (ex.: 81 99999-9999).';
   const cpf = '';
   if (!$('#inAceite').checked) return err.textContent = 'Marque a caixinha de aceite para continuar.';
   const btn = $('#btnEntrar'); btn.disabled = true;
   try {
-    USER = { tel: telCompleto(tel), nome, cpf: cpf || null };
+    USER = { tel: telCompleto(telOk), nome, cpf: cpf || null };
     const r = await API.cadastrar(USER.tel, nome, USER.cpf);
     USER.segmento = r?.segmento || null; USER.bonus = r?.bonus || null;
     salvarSessao(); entrar();
