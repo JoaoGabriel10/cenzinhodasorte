@@ -382,6 +382,17 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
   </div>
 </div>
 
+<!-- MODAL: ATIVAR AVISOS (push) -->
+<div id="modalPush" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="pushTit">
+  <div class="palco frame glow" style="text-align:center">
+    <div style="font-size:46px;line-height:1;margin-bottom:6px">🔔</div>
+    <h3 id="pushTit">Não perca a caixa de amanhã!</h3>
+    <p style="margin:8px 0 16px;color:#c4ccff;line-height:1.45">Ative os avisos e a gente te lembra quando cada nova caixa liberar — e quando tiver prêmio especial pra você.</p>
+    <button class="btn verde" type="button" id="btnPushSim">Ativar avisos</button>
+    <button class="btn fantasma" type="button" id="btnPushNao" style="margin-top:10px">Agora não</button>
+  </div>
+</div>
+
 <!-- MODAL: REGRAS -->
 <div id="modalRegras" class="modal oculto" role="dialog" aria-modal="true">
   <div class="palco frame glow">
@@ -533,6 +544,10 @@ const API = {
     if (MODO_DEMO) return;
     return rpc('advent_aviso_visto', { p_telefone: tel, p_id: id });
   },
+  async pushSalvar(tel, inscricao){
+    if (MODO_DEMO) return;
+    return rpc('advent_push_salvar', { p_telefone: tel, p_inscricao: inscricao });
+  },
   async estado(tel){
     if (MODO_DEMO){ const d = demo.ler(tel); return { segmento: d.segmento, aberturas: d.aberturas || [] }; }
     return rpc('advent_estado', { p_telefone: tel });
@@ -594,6 +609,7 @@ async function entrar(){
   catch { toast('Sem conexão. Tente de novo em instantes.'); ABERTURAS = []; }
   render();
   mostrarAviso();
+  pushSincronizar();
 }
 
 async function mostrarAviso(){
@@ -826,8 +842,46 @@ $('#presente').addEventListener('click', async () => {
   if (navigator.vibrate) navigator.vibrate([40, 60, 120]);
   const xpAntes = calcXP();
   if (!ABERTURAS.find(a => a.dia === r.dia)) ABERTURAS.push(r);
+  PEDIR_PUSH = true;
   setTimeout(() => { if (r.rotulo){ confete(); som('ganhar'); } else som('vazio'); mostrarResultado(r, false, calcXP() - xpAntes); render(); }, 1400);
 });
+
+/* =========================================================
+   AVISOS PUSH — pedidos no melhor momento: ao fechar a caixa recém-aberta
+   ========================================================= */
+const VAPID_PUBLICA = 'BIG8aQONpIIo3yWIDUwxVrY2glmco2rTFH1I7VkoW98B0oJxG-YRhRMJxp-AKf2yBRqFPhEvgjLwXNBYBChVqPo';
+let PEDIR_PUSH = false;
+const pushSuportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !MODO_DEMO;
+function chaveVapid(b64){ const p = '='.repeat((4 - b64.length % 4) % 4); const r = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); }
+async function pushInscrever(){
+  const reg = await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chaveVapid(VAPID_PUBLICA) });
+  await API.pushSalvar(USER.tel, sub.toJSON());
+}
+async function pushSincronizar(){
+  try { if (pushSuportado() && Notification.permission === 'granted' && USER) await pushInscrever(); } catch {}
+}
+function talvezPedirPush(){
+  if (!pushSuportado() || Notification.permission !== 'default') return;
+  let ult = 0; try { ult = +localStorage.getItem('advento100z_push_pedido') || 0; } catch {}
+  if (Date.now() - ult < 20 * 3600e3) return; // no máximo 1 pedido por dia
+  try { localStorage.setItem('advento100z_push_pedido', String(Date.now())); } catch {}
+  $('#modalPush').classList.remove('oculto');
+}
+document.addEventListener('click', e => {
+  if (PEDIR_PUSH && e.target.closest('#modalAbrir [data-fecha], #modalAbrir #btnResgatar')){ PEDIR_PUSH = false; setTimeout(talvezPedirPush, 500); }
+});
+$('#btnPushNao').onclick = () => $('#modalPush').classList.add('oculto');
+$('#btnPushSim').onclick = async () => {
+  $('#modalPush').classList.add('oculto');
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') return toast('Tudo bem! Você pode ativar depois nas configurações do navegador.');
+    await pushInscrever(); toast('Avisos ativados! 🔔');
+  } catch { toast('Não deu para ativar os avisos agora.'); }
+};
 
 function mostrarResultado(r, soVer, xpGanho){
   $('#modalAbrir').classList.remove('oculto');
