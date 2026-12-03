@@ -12,6 +12,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:description" content="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia, de 1º a 25/12.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://conheca100zinhodasorte.me/natal/capa-natal-100zinho.jpg">
+<meta property="og:url" content="https://conheca100zinhodasorte.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="100zinho da Sorte">
+<meta property="og:image:secure_url" content="https://conheca100zinhodasorte.me/natal/capa-natal-100zinho.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia">
 <link rel="icon" href="https://incs-bucket.s3.amazonaws.com/20210518_60a4112b59747.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -514,6 +521,15 @@ section[id]{scroll-margin-top:96px}
 .pop .pn-cta{display:block;width:100%;padding:14px 16px;border-radius:999px;text-align:center;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:#2a1500;
   background:linear-gradient(180deg,#ffe58a,var(--ouro));box-shadow:0 5px 0 #b8860b,0 0 24px rgba(255,201,60,.45);animation:natalBrilho 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.pop .pn-palco .nb-gift,.pop .pn-cta,.pop .pn-estrela{animation:none}}
+
+/* ===== BANNER NATAL (ARTE) ===== */
+.natal-banner.nb-img{position:relative;display:block}
+.natal-banner.nb-img img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:18px;box-shadow:0 12px 34px rgba(110,70,230,.35);transition:transform .2s}
+.natal-banner.nb-img:hover img{transform:translateY(-2px)}
+.natal-banner.nb-img .nb-pill{position:absolute;right:30px;bottom:14px;display:flex;align-items:center;gap:8px}
+.natal-banner.nb-img .nb-tag{position:static;display:inline-block;margin:0;background:#ffc93c;color:#1a1033;font-weight:900;font-size:11px;line-height:1;padding:6px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.natal-banner.nb-img .nb-cta{position:static;display:inline-block;margin:0;background:linear-gradient(90deg,#8a5cff,#b06bff);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:9px 18px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(138,92,255,.55)}
+@media (max-width:600px){.natal-banner.nb-img .nb-pill{right:24px;bottom:9px;gap:6px}.natal-banner.nb-img .nb-tag{font-size:9px;padding:5px 8px}.natal-banner.nb-img .nb-cta{font-size:11px;padding:7px 13px}.natal-banner.nb-img img{border-radius:14px}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Q78EJZXHQ"></script>
@@ -616,16 +632,9 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
   </section>
 
   <!-- ================= BANNER: EVENTO DE NATAL ================= -->
-  <a class="natal-banner" href="/natal/" aria-label="Calendário do Advento 100zinho: abrir minha caixa grátis">
-    <span class="nb">
-      <span class="nb-gift" aria-hidden="true"><i></i></span>
-      <span class="nb-txt">
-        <span class="nb-tag" data-nb-tag>Novo · 1º a 25/12</span>
-        <strong>Calendário do Advento <em>100zinho</em></strong>
-        <small>Uma caixa de presente grátis por dia. Bônus em R$, cotas e cupons!</small>
-      </span>
-      <span class="nb-cta" data-nb-cta>Jogar</span>
-    </span>
+  <a class="natal-banner nb-img" href="/natal/" aria-label="Calendário do Advento 100zinho: abrir minha caixa grátis">
+    <img src="/natal/capa-natal-100zinho.jpg" alt="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia e concorra a prêmios" width="1200" height="630" decoding="async">
+    <span class="nb-pill"><span class="nb-tag" data-nb-tag>Novo · 1º a 25/12</span><span class="nb-cta" data-nb-cta>Jogar</span></span>
   </a>
 
 </div>
