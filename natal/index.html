@@ -356,7 +356,7 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
     <p class="rotulo">Missões de Natal · ganhe XP</p>
     <div class="missoes" id="missoes"></div>
 
-    <p class="mini"><a href="#" data-abre="regras">Regulamento</a> · <button type="button" id="btnSair">Trocar número</button> · 100zinho da Sorte</p>
+    <p class="mini"><a href="#" data-abre="regras">Regulamento</a> · 100zinho da Sorte</p>
   </section>
 </main>
 
@@ -980,7 +980,6 @@ async function enviarCadastro(){
 $('#btnEntrar').addEventListener('click', enviarCadastro);
 ['#inNome', '#inTel'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') enviarCadastro(); }));
 
-$('#btnSair').onclick = () => { try { localStorage.removeItem('advento100z_sessao'); } catch {} USER = null; location.reload(); };
 
 $('#grade').addEventListener('click', e => {
   const b = e.target.closest('.caixa'); if (!b) return;
