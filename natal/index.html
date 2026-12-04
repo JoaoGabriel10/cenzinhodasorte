@@ -436,7 +436,7 @@ const CONFIG = {
   DIAS_ESPECIAIS: [24, 25],
   MARCOS_SEQUENCIA: [3, 7, 14, 25],
 
-  WHATSAPP_SUPORTE: '5581997715846',          // suporte da 100zinho (55 + DDD + número)
+  WHATSAPP_SUPORTE: '5581997722852',          // suporte da 100zinho (55 + DDD + número)
   LINK_COMPRA: 'https://100zinhodasorte.me',
   LINK_VIP: 'https://100zinhowhatsapp.me',
   LINK_JOGO: location.origin + location.pathname,
@@ -904,27 +904,23 @@ function mostrarResultado(r, soVer, xpGanho){
       <div class="premio">${esc(r.rotulo)}</div>
       ${r.resgatado
         ? `<p class="selo-resg">✅ Código resgatado</p><p>Você já enviou este código para o suporte da 100zinho. É só aguardar a confirmação no WhatsApp.</p>`
-        : `<p>Caixa do dia ${r.dia}. Guarde o código e resgate pelo WhatsApp com o número cadastrado.</p>`}
+        : `<p>Caixa do dia ${r.dia}. Toque em resgatar e o Noel, do nosso suporte, te ajuda a liberar o prêmio.</p>`}
       <div class="codigo frame s ${r.resgatado ? 'usado' : ''}"><span id="txtCodigo">${esc(r.codigo)}</span><button type="button" id="btnCopiar">Copiar</button></div>
       <div class="acoes">
-        <a class="btn ${r.resgatado ? 'fantasma' : 'verde'}" id="btnResgatar" href="https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${msg}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${r.resgatado ? 'Falar com o suporte de novo' : 'Resgatar no WhatsApp'}</a>
+        <a class="btn ${r.resgatado ? 'fantasma' : 'verde'}" id="btnResgatar" href="${r.resgatado ? `https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${msg}` : `resgate/?c=${encodeURIComponent(r.codigo)}&p=${encodeURIComponent(r.rotulo)}&d=${r.dia}`}" ${r.resgatado ? 'target="_blank" rel="noopener"' : ''} style="text-decoration:none;display:block">${r.resgatado ? 'Falar com o suporte de novo' : 'Resgatar meu prêmio 🎁'}</a>
         <button class="btn fantasma" type="button" id="btnCompart">Contar para os amigos</button>
         <button class="btn fantasma" type="button" data-fecha>Voltar ao calendário</button>
       </div>`;
-    $('#btnResgatar').addEventListener('click', () => {
-      if (r.resgatado) return;
-      marcarResgatado(r.dia); r.resgatado = true;
-      setTimeout(() => { mostrarResultado(r, true); render(); }, 400);
-    });
+    /* resgate agora passa pelo chat do Noel (resgate/), que termina no WhatsApp */
     $('#btnCopiar').onclick = () => { navigator.clipboard?.writeText(r.codigo).then(() => toast('Código copiado!'), () => toast(r.codigo)); };
     $('#btnCompart').onclick = compartilhar;
   } else {
     const ult = r.dia >= 25;
     box.innerHTML = `
       <p style="font-size:44px">❄️</p>
-      <h3>Não foi dessa vez</h3>
+      <h3>Hoje não foi 🎄</h3>
       ${xpGanho ? `<span class="xpfloat">+${xpGanho} XP pela caixa aberta</span>` : ''}
-      <p>${ult ? 'Obrigado por jogar o calendário inteiro com a 100zinho! 🎅' : `Mas sua sequência continua valendo: <b>${r.sequencia || 1} ${r.sequencia > 1 ? 'dias' : 'dia'}</b>. Amanhã tem a caixa ${r.dia + 1}!`}</p>
+      <p>${ult ? 'Obrigado por jogar o calendário inteiro com a 100zinho! 🎅' : `Mas quem volta todo dia tem mais chance! Sua sequência: <b>${r.sequencia || 1} ${r.sequencia > 1 ? 'dias' : 'dia'}</b>. Volte amanhã para abrir a caixa ${r.dia + 1} 🎁`}</p>
       <div class="acoes">
         <a class="btn" href="${CONFIG.LINK_COMPRA}" target="_blank" rel="noopener" style="text-decoration:none;display:block">Tentar a sorte nos sorteios de hoje</a>
         <a class="btn fantasma" href="${CONFIG.LINK_VIP}" target="_blank" rel="noopener" style="text-decoration:none;display:block">Me avise da caixa de amanhã</a>
