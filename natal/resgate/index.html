@@ -168,8 +168,8 @@ const steps={
     wait:()=>choices([['Consegui ✅',()=>go('email')],['Ainda não deu',()=>{S.tipo='ajuda';go('fim')}]])},
   cliente:{p:[3,'Sua conta'],msgs:()=>[`Que bom que você já é da casa! 💙 Seu prêmio vai direto pra sua conta da ${CONFIG.MARCA}.`],
     wait:()=>go('email')},
-  email:{p:[3,'Sua conta'],msgs:()=>['Qual e-mail ou CPF do seu cadastro? Assim o atendente acha sua conta rapidinho.','Digite no campo lá embaixo e toque na <b>setinha</b> ➤ para enviar.'],
-    wait:()=>ask('E-mail ou CPF (000.000.000-00)','text',v=>/[a-zA-Z@]/.test(v)?(/^\S+@\S+\.\S+$/.test(v)?'':'Confere o e-mail, parece incompleto'):(cpfOk(v)?'':'CPF inválido, confere os números'),v=>{S.email=v;go('fim')})},
+  email:{p:[3,'Sua conta'],msgs:()=>['Qual CPF você usou no cadastro? Assim o atendente acha sua conta rapidinho.','Digite no campo lá embaixo e toque na <b>setinha</b> ➤ para enviar.'],
+    wait:()=>ask('000.000.000-00','tel',v=>cpfOk(v)?'':'CPF inválido, confere os números',v=>{S.email=v;go('fim')})},
   fim:{p:[4,'Resgate'],msgs:()=>[
     S.tipo==='ajuda'?`Tranquilo, ${esc(P.nome)}! Nosso time resolve com você no WhatsApp. Seu prêmio fica reservado 🔒`:`Pronto, ${esc(P.nome)}! Seu resgate está garantido 🎁`,
     '__proto','Agora é só tocar no botão verde <b>“Finalizar no WhatsApp”</b>. A mensagem já vai pronta: é só tocar em <b>enviar</b> no WhatsApp 🎄'],
@@ -177,9 +177,9 @@ const steps={
 };
 function protoHtml(){
   const tipo={novo:'Conta nova',cliente:'Já sou cliente',ajuda:'Preciso de ajuda no cadastro'}[S.tipo];
-  const msg=`Olá! Ganhei no Calendário do Advento 100zinho 🎄\nPrêmio: ${P.premio}\nCódigo: ${P.codigo}\nNome: ${P.nome}\nWhatsApp do jogo: ${fmtTel(P.tel)}\nConta: ${tipo}${S.email?`\nCadastro: ${S.email}`:''}`;
+  const msg=`Olá! Ganhei no Calendário do Advento 100zinho 🎄\nPrêmio: ${P.premio}\nCódigo: ${P.codigo}\nNome: ${P.nome}\nWhatsApp do jogo: ${fmtTel(P.tel)}\nConta: ${tipo}${S.email?`\nCPF: ${S.email}`:''}`;
   return`<small style="color:var(--mute);font-size:13px">Seu código de resgate</small><div class="code">${esc(P.codigo)}</div>
-  <dl><dt>Prêmio</dt><dd>${esc(P.premio)}</dd><dt>Nome</dt><dd>${esc(P.nome)}</dd><dt>WhatsApp</dt><dd>${esc(fmtTel(P.tel))}</dd><dt>Conta</dt><dd>${esc(tipo)}</dd>${S.email?`<dt>Cadastro</dt><dd>${esc(S.email)}</dd>`:''}</dl>
+  <dl><dt>Prêmio</dt><dd>${esc(P.premio)}</dd><dt>Nome</dt><dd>${esc(P.nome)}</dd><dt>WhatsApp</dt><dd>${esc(fmtTel(P.tel))}</dd><dt>Conta</dt><dd>${esc(tipo)}</dd>${S.email?`<dt>CPF</dt><dd>${esc(S.email)}</dd>`:''}</dl>
   <a class="cta wa" href="https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Finalizar no WhatsApp</a>`;
 }
 function registrar(etapa){ // avisa o BI (aba Suporte) em que etapa a pessoa está
