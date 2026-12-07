@@ -67,6 +67,14 @@ body{font:16px/1.45 "Exo 2",system-ui,sans-serif;color:var(--txt);overflow:hidde
 .bar input:disabled{opacity:.5}
 .send{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--roxo),#5a2bd6);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .send:disabled{background:var(--linha);cursor:default}
+/* cadastro assistido */
+.ch .cons{width:100%;display:grid;gap:10px;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:12px;animation:pop .25s}
+.cons label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer;text-align:left}
+.cons input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#2fd26e}
+.ch .cons button{min-height:46px;border-radius:14px;border:0;font:800 15px "Exo 2",sans-serif;cursor:pointer;background:linear-gradient(180deg,#3be27f,#1fa855);color:#fff}
+.ch .cons button:disabled{background:var(--linha);color:var(--mute);cursor:default}
+.ch .cons button.sec{background:transparent;border:1px solid var(--linha);color:var(--mute);font-weight:700;min-height:40px}
+.rev{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;margin:0}.rev dt{color:var(--mute)}.rev dd{margin:0;overflow-wrap:anywhere}
 .err{color:#ff8a9a;font-size:13px;padding:0 16px 6px}
 .sup{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;background:linear-gradient(180deg,#3be27f,#1fa855);color:#fff;font:800 13px 'Exo 2',sans-serif;text-decoration:none;flex:none;box-shadow:0 3px 0 #13763b}
 .sup:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
@@ -156,11 +164,71 @@ const maskCpf=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.replace(/^(\d
 const cpfOk=v=>{const d=v.replace(/\D/g,'');if(d.length!==11||/^(\d)\1+$/.test(d))return false;const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=(s*10)%11;return r===10?0:r};return dv(9)===+d[9]&&dv(10)===+d[10]};
 inp.addEventListener('input',()=>{err.textContent='';send.classList.toggle('vai',inp.value.trim().length>0);if(S&&S.step==='email'&&!/[a-zA-Z@]/.test(inp.value)&&/\d/.test(inp.value)){const c=inp.value.length===inp.selectionStart;inp.value=maskCpf(inp.value);if(c)inp.setSelectionRange(inp.value.length,inp.value.length)}});
 
+// ===== Cadastro assistido: o Noel coleta os dados (com consentimento) e a equipe cria a conta =====
+const rpcPub=async(fn,body)=>{const r=await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:`Bearer ${CONFIG.SUPABASE_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'erro');return j};
+const C=()=>S.cad||(S.cad={});
+const MASKS={cad_cpf:maskCpf,
+  cad_nasc:v=>{const d=v.replace(/\D/g,'').slice(0,8);return d.replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2})\/(\d{2})(\d)/,'$1/$2/$3')},
+  cad_cep:v=>{const d=v.replace(/\D/g,'').slice(0,8);return d.length>5?d.slice(0,5)+'-'+d.slice(5):d}};
+inp.addEventListener('input',()=>{const m=S&&MASKS[S.step];if(!m)return;const c=inp.value.length===inp.selectionStart;inp.value=m(inp.value);if(c)inp.setSelectionRange(inp.value.length,inp.value.length)});
+const idade=v=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);if(!m)return -1;const d=new Date(+m[3],+m[2]-1,+m[1]);if(d.getDate()!==+m[1]||d.getMonth()!==+m[2]-1)return -1;const h=new Date();let a=h.getFullYear()-d.getFullYear();if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate()))a--;return a};
+async function viaCep(v){try{const r=await fetch(`https://viacep.com.br/ws/${v.replace(/\D/g,'')}/json/`);const j=await r.json();return j&&!j.erro?j:null}catch(e){return null}}
+const endTxt=c=>[c.logradouro,c.numero].filter(Boolean).join(', ')+(c.complemento?' · '+c.complemento:'')+(c.bairro?' · '+c.bairro:'')+(c.cidade?` · ${c.cidade}/${c.uf}`:'');
+function renderConsent(){
+  lockInput();
+  ch.innerHTML=`<div class="cons"><label><input type="checkbox" id="cs1"><span>Autorizo o <b>100zinho da Sorte</b> a usar meus dados (nome, CPF, data de nascimento, telefone, e-mail e endereço) para criar minha conta na plataforma e liberar meu prêmio.</span></label><label><input type="checkbox" id="cs2"><span>Confirmo que tenho <b>18 anos ou mais</b>.</span></label><button type="button" id="csOk" disabled>Continuar</button><button type="button" id="csNao" class="sec">Prefiro criar minha conta sozinho</button></div>`;
+  const upd=()=>{$('csOk').disabled=!($('cs1').checked&&$('cs2').checked)};$('cs1').onchange=upd;$('cs2').onchange=upd;
+  $('csOk').onclick=()=>{ch.innerHTML='';addMsg('u','✅ Autorizo o uso dos meus dados e tenho 18 anos ou mais');S.cad={consentimento_em:new Date().toISOString()};go('cad_nome')};
+  $('csNao').onclick=()=>{ch.innerHTML='';addMsg('u','Prefiro criar minha conta sozinho');go('cadastro')};
+}
+let pollT=null;
+function startPoll(){
+  lockInput();ch.innerHTML='<div class="dica">⏳ Criando sua conta… pode deixar esta tela aberta</div>';
+  clearInterval(pollT);const ini=Date.now();let avisou=false;
+  const tick=async()=>{
+    try{const s=await rpcPub('advent_cad_status',{p_telefone:P.tel,p_codigo:P.codigo});
+      if(s&&s.status==='criada'){clearInterval(pollT);C().msg=s.mensagem||'';go('criada');return}
+      if(s&&s.status==='erro'){clearInterval(pollT);C().msg=s.mensagem||'';go('cad_erro');return}}catch(e){}
+    if(!avisou&&Date.now()-ini>15*60000){avisou=true;const b=document.createElement('button');b.type='button';b.textContent='Me avise pelo WhatsApp';
+      b.onclick=()=>{clearInterval(pollT);ch.innerHTML='';addMsg('u','Me avise pelo WhatsApp');S.tipo='novo';go('fim')};ch.appendChild(b)}};
+  tick();pollT=setInterval(tick,8000);
+}
+
 const steps={
   intro:{p:[1,'Prêmio'],msgs:()=>[CONFIG.VIDEO?'__video':`🎄 Ho ho ho! Parabéns, ${esc(P.nome)}!`,'__gift',`Eu sou o Noel, do suporte da ${CONFIG.MARCA}. Vou te ajudar a liberar seu prêmio em 3 passinhos.`,'Pra começar, toque no botão roxo <b>“Quero liberar meu prêmio”</b> aqui embaixo 👇'],
     wait:()=>choices([['Quero liberar meu prêmio 🎁',()=>go('conta')]])},
   conta:{p:[2,'Sua conta'],msgs:()=>[`Você já tem cadastro no site da ${CONFIG.MARCA}? Toque na sua resposta aqui embaixo 👇`],
-    wait:()=>choices([['Ainda não tenho',()=>{S.tipo='novo';go('cadastro')}],['Já tenho cadastro',()=>{S.tipo='cliente';go('cliente')}]])},
+    wait:()=>choices([['Ainda não tenho',()=>{S.tipo='novo';go('consent')}],['Já tenho cadastro',()=>{S.tipo='cliente';go('cliente')}]])},
+  consent:{p:[3,'Seu cadastro'],msgs:()=>['Boa! 🙌 Eu mesmo cuido da sua conta na 100zinho, sem você precisar sair daqui.','São só algumas perguntinhas. Antes, preciso da sua autorização 👇'],
+    wait:()=>renderConsent()},
+  cad_nome:{p:[3,'Seu cadastro'],msgs:()=>['Qual o seu <b>nome completo</b>?'],
+    wait:()=>ask('Nome e sobrenome','text',v=>v.split(/\s+/).length<2?'Digite nome e sobrenome':'',v=>{C().nome=v;go('cad_cpf')})},
+  cad_cpf:{p:[3,'Seu cadastro'],msgs:()=>['Qual o seu <b>CPF</b>?'],
+    wait:()=>ask('000.000.000-00','tel',v=>cpfOk(v)?'':'CPF inválido, confere os números',v=>{C().cpf=v;go('cad_nasc')})},
+  cad_nasc:{p:[3,'Seu cadastro'],msgs:()=>['Qual a sua <b>data de nascimento</b>?'],
+    wait:()=>ask('dd/mm/aaaa','tel',v=>{const a=idade(v);return a<0||a>110?'Data inválida, use dd/mm/aaaa':a<18?'Desculpa, a 100zinho é só para maiores de 18 anos.':''},v=>{C().nascimento=v;go('cad_email')})},
+  cad_email:{p:[3,'Seu cadastro'],msgs:()=>['Qual o seu <b>e-mail</b>?'],
+    wait:()=>ask('voce@email.com','email',v=>/^\S+@\S+\.\S+$/.test(v)?'':'E-mail inválido, confere aí',v=>{C().email=v;go('cad_cep')})},
+  cad_cep:{p:[3,'Seu cadastro'],msgs:()=>['Qual o seu <b>CEP</b>? Eu preencho o endereço pra você 📍'],
+    wait:()=>ask('00000-000','tel',v=>v.replace(/\D/g,'').length===8?'':'CEP incompleto',async v=>{const c=C();c.cep=v;const r=await viaCep(v);
+      if(r){c.logradouro=r.logradouro||'';c.bairro=r.bairro||'';c.cidade=r.localidade||'';c.uf=r.uf||''}else{c.logradouro='';c.bairro='';c.cidade='';c.uf=''}
+      go(!c.cidade?'cad_cidade':!c.logradouro?'cad_rua':'cad_num')})},
+  cad_cidade:{p:[3,'Seu cadastro'],msgs:()=>['Não achei esse CEP 🤔 Me diz sua <b>cidade e estado</b>, assim: Recife/PE'],
+    wait:()=>ask('Cidade/UF','text',v=>/^.{2,}\/\s*[A-Za-z]{2}$/.test(v)?'':'Escreva assim: Recife/PE',v=>{const c=C();const [ci,uf]=v.split('/');c.cidade=ci.trim();c.uf=uf.trim().toUpperCase();go('cad_rua')})},
+  cad_rua:{p:[3,'Seu cadastro'],msgs:()=>['Qual a sua <b>rua e bairro</b>? Ex.: Rua das Flores, Boa Viagem'],
+    wait:()=>ask('Rua, bairro','text',v=>v.length<4?'Digite a rua e o bairro':'',v=>{const c=C();const i=v.lastIndexOf(',');if(i>0){c.logradouro=v.slice(0,i).trim();c.bairro=v.slice(i+1).trim()}else{c.logradouro=v}go('cad_num')})},
+  cad_num:{p:[3,'Seu cadastro'],msgs:()=>[`📍 Endereço: <b>${esc(endTxt(C()))}</b>`,'Qual o <b>número</b> da casa?'],
+    wait:()=>ask('Ex.: 123 ou S/N','text',v=>v?'':'Digite o número ou S/N',v=>{C().numero=v;go('cad_compl')})},
+  cad_compl:{p:[3,'Seu cadastro'],msgs:()=>['Tem <b>complemento</b>? (apto, bloco, casa…)'],
+    wait:()=>ask('Ex.: Apto 101','text',v=>v?'':'Digite o complemento ou toque em “Não tenho”',v=>{C().complemento=v;go('cad_revisar')},['Não tenho',()=>{C().complemento='';go('cad_revisar')}])},
+  cad_revisar:{p:[3,'Seu cadastro'],msgs:()=>{const c=C();return['Confere se está tudo certo 👇',`<dl class="rev"><dt>Nome</dt><dd>${esc(c.nome)}</dd><dt>CPF</dt><dd>${esc(c.cpf)}</dd><dt>Nascimento</dt><dd>${esc(c.nascimento)}</dd><dt>E-mail</dt><dd>${esc(c.email)}</dd><dt>WhatsApp</dt><dd>${esc(fmtTel(P.tel))}</dd><dt>Endereço</dt><dd>${esc(endTxt(c))} · CEP ${esc(c.cep)}</dd></dl>`]},
+    wait:()=>choices([['Está tudo certo ✅',async()=>{const c=C();try{await rpcPub('advent_cad_enviar',{p_telefone:P.tel,p_codigo:P.codigo,p_dados:{...c,consentimento:true,maior_18:true}});S.email=c.cpf;go('aguardando')}catch(e){await bot('Não consegui enviar agora 😕 Vamos tentar de novo?');steps.cad_revisar.wait()}}],['Corrigir',()=>{S.cad={consentimento_em:C().consentimento_em};go('cad_nome')}]])},
+  aguardando:{p:[3,'Criando sua conta'],msgs:()=>['Prontinho, recebi tudo! 🙌','Nossa equipe está criando sua conta agora. Leva só alguns minutos, e eu te aviso <b>aqui mesmo</b> quando ficar pronta ⏳'],
+    wait:()=>startPoll()},
+  criada:{p:[4,'Conta criada'],msgs:()=>['✅ <b>Sua conta na 100zinho foi criada!</b>',...(C().msg?[esc(C().msg)]:[]),`Pra entrar no site, use o telefone <b>${esc(fmtTel(P.tel))}</b>. Qualquer dúvida com a senha, é só chamar a gente no WhatsApp.`,'<a class="cta" href="https://www.100zinhodasorte.me" target="_blank" rel="noopener">Abrir a 100zinho</a>'],
+    wait:()=>{S.tipo='novo';go('fim')}},
+  cad_erro:{p:[3,'Seu cadastro'],msgs:()=>['Tivemos um probleminha pra criar sua conta 😕',...(C().msg?[`Motivo: <b>${esc(C().msg)}</b>`]:[]),'Fala com a gente no WhatsApp que a gente resolve rapidinho 👇'],
+    wait:()=>{S.tipo='ajuda';go('fim')}},
   cadastro:{p:[3,'Cadastro'],msgs:()=>['Perfeito! Pra receber o bônus, crie sua conta grátis. Leva menos de 1 minuto 👇',
     `Use o mesmo WhatsApp do jogo: <b>${esc(fmtTel(P.tel))}</b>. Depois de criar a conta, volte para esta tela (toque em <b>✕</b> ou em <b>voltar</b>) e toque em <b>“Fiz meu cadastro”</b>.`,
     `<b>Cadastro ${CONFIG.MARCA} da Sorte</b><a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Criar minha conta</a>`],
