@@ -198,7 +198,7 @@ const steps={
   intro:{p:[1,'Prêmio'],msgs:()=>[CONFIG.VIDEO?'__video':`🎄 Ho ho ho! Parabéns, ${esc(P.nome)}!`,'__gift',`Eu sou o Noel, do suporte da ${CONFIG.MARCA}. Vou te ajudar a liberar seu prêmio em 3 passinhos.`,'Pra começar, toque no botão roxo <b>“Quero liberar meu prêmio”</b> aqui embaixo 👇'],
     wait:()=>choices([['Quero liberar meu prêmio 🎁',()=>go('conta')]])},
   conta:{p:[2,'Sua conta'],msgs:()=>[`Você já tem cadastro no site da ${CONFIG.MARCA}? Toque na sua resposta aqui embaixo 👇`],
-    wait:()=>choices([['Ainda não tenho',()=>{S.tipo='novo';go('consent')}],['Já tenho cadastro',()=>{S.tipo='cliente';go('cliente')}]])},
+    wait:()=>choices([['Ainda não tenho',()=>{S.tipo='novo';go('cadastro')}],['Já tenho cadastro',()=>{S.tipo='cliente';go('cliente')}]])},
   consent:{p:[3,'Seu cadastro'],msgs:()=>['Boa! 🙌 Eu mesmo cuido da sua conta na 100zinho, sem você precisar sair daqui.','São só algumas perguntinhas. Antes, preciso da sua autorização 👇'],
     wait:()=>renderConsent()},
   cad_nome:{p:[3,'Seu cadastro'],msgs:()=>['Qual o seu <b>nome completo</b>?'],
