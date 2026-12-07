@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07103f">
 <title>Calendário do Advento 100zinho</title>
-<meta name="description" content="Abra uma caixa por dia, de 1º a 25 de dezembro, e concorra a prêmios da 100zinho da Sorte.">
+<meta name="description" content="Abra uma caixa por dia, de 1º a 25 de dezembro, e concorra a prêmios do 100zinho da Sorte.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calendário do Advento 100zinho 🎄">
 <meta property="og:description" content="Abra 1 caixa de presente grátis por dia, de 1º a 25/12, e concorra a prêmios!">
@@ -315,7 +315,7 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
       <label>Seu WhatsApp
         <input id="inTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(81) 99999-9999" maxlength="16" required>
       </label>
-      <label class="check"><input id="inAceite" type="checkbox"><span>Aceito receber novidades da 100zinho da Sorte no WhatsApp e concordo com o <a href="#" data-abre="regras" style="color:var(--ouro)">regulamento</a>.</span></label>
+      <label class="check"><input id="inAceite" type="checkbox"><span>Aceito receber novidades do 100zinho da Sorte no WhatsApp e concordo com o <a href="#" data-abre="regras" style="color:var(--ouro)">regulamento</a>.</span></label>
       <p id="erroCadastro" class="erro" role="alert"></p>
       <button class="btn" type="button" id="btnEntrar">Entrar no jogo</button>
       <p class="mini">Seus dados são usados só para identificar você no jogo e entregar seus prêmios.</p>
@@ -409,7 +409,7 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
       <li>Cada pessoa pode abrir <b>uma caixa por dia</b>, só no próprio dia. Caixa não aberta no dia fica perdida.</li>
       <li>Abrir em dias seguidos aumenta sua <b>sequência</b>. Sequências maiores liberam caixas com prêmios melhores.</li>
       <li>Os dias <b>24 e 25</b> têm caixas douradas especiais.</li>
-      <li>Ganhou? Você recebe um <b>código</b>. Envie o código para o suporte da 100zinho pelo WhatsApp <b>usando o mesmo número cadastrado</b> para resgatar.</li>
+      <li>Ganhou? Você recebe um <b>código</b>. Envie o código para o suporte do 100zinho pelo WhatsApp <b>usando o mesmo número cadastrado</b> para resgatar.</li>
       <li>Cada caixa aberta dá <b>XP</b>. Prêmios raros, sequências e missões dão XP extra e sobem seu <b>nível</b>.</li>
       <li>Prêmios limitados ao estoque do dia. Um cadastro por número de WhatsApp.</li>
     </ul>
@@ -436,7 +436,7 @@ const CONFIG = {
   DIAS_ESPECIAIS: [24, 25],
   MARCOS_SEQUENCIA: [3, 7, 14, 25],
 
-  WHATSAPP_SUPORTE: '5581995576674',          // suporte da 100zinho (55 + DDD + número)
+  WHATSAPP_SUPORTE: '5581995576674',          // suporte do 100zinho (55 + DDD + número)
   LINK_COMPRA: 'https://100zinhodasorte.me',
   LINK_VIP: 'https://100zinhowhatsapp.me',
   LINK_JOGO: location.origin + location.pathname,
@@ -645,13 +645,13 @@ function render(){
       <div class="stage"><div class="raio"></div><span class="gift-g roxo"><i></i></span><div class="plat"></div></div></div>
       ${msg('', '🔔', 'Você já está cadastrado! Entre no Grupo VIP para ser avisado quando abrir.')}`;
   } else if (fase === 'depois'){
-    av.innerHTML = msg('', '🎅', 'O Calendário do Advento acabou. Obrigado por jogar com a 100zinho!');
+    av.innerHTML = msg('', '🎅', 'O Calendário do Advento acabou. Obrigado por jogar com o 100zinho!');
   } else if (abertas.has(hoje) && hoje < 25){
     av.innerHTML = `<div class="hero"><div class="big relogio" id="relogio">--:--:--</div><div class="big-l">Próxima caixa (${hoje + 1}) em</div>
       <div class="stage travado"><div class="raio"></div><span class="gift-g roxo"><i></i></span><span class="cad">🔒</span><div class="plat"></div></div></div>
       ${msg('', '✅', 'Caixa de hoje aberta! Volte amanhã para não perder a sequência.')}`;
   } else if (abertas.has(hoje)){
-    av.innerHTML = msg('', '🎄', 'Você abriu a última caixa! Feliz Natal da 100zinho!');
+    av.innerHTML = msg('', '🎄', 'Você abriu a última caixa! Feliz Natal do 100zinho!');
   } else {
     const esp = CONFIG.DIAS_ESPECIAIS.includes(hoje);
     av.innerHTML = `<div class="hero"><div class="big">${hoje}</div><div class="big-l">${esp ? 'caixa dourada · dia especial' : 'caixa do dia · dezembro'}</div>
@@ -903,7 +903,7 @@ function mostrarResultado(r, soVer, xpGanho){
       ${xpGanho ? `<span class="xpfloat">+${xpGanho} XP</span>` : ''}
       <div class="premio">${esc(r.rotulo)}</div>
       ${r.resgatado
-        ? `<p class="selo-resg">✅ Código resgatado</p><p>Você já enviou este código para o suporte da 100zinho. É só aguardar a confirmação no WhatsApp.</p>`
+        ? `<p class="selo-resg">✅ Código resgatado</p><p>Você já enviou este código para o suporte do 100zinho. É só aguardar a confirmação no WhatsApp.</p>`
         : `<p>Caixa do dia ${r.dia}. Toque em resgatar e o Noel, do nosso suporte, te ajuda a liberar o prêmio.</p>`}
       <div class="codigo frame s ${r.resgatado ? 'usado' : ''}"><span id="txtCodigo">${esc(r.codigo)}</span><button type="button" id="btnCopiar">Copiar</button></div>
       <div class="acoes">
@@ -920,7 +920,7 @@ function mostrarResultado(r, soVer, xpGanho){
       <p style="font-size:44px">❄️</p>
       <h3>Hoje não foi 🎄</h3>
       ${xpGanho ? `<span class="xpfloat">+${xpGanho} XP pela caixa aberta</span>` : ''}
-      <p>${ult ? 'Obrigado por jogar o calendário inteiro com a 100zinho! 🎅' : `Mas quem volta todo dia tem mais chance! Sua sequência: <b>${r.sequencia || 1} ${r.sequencia > 1 ? 'dias' : 'dia'}</b>. Volte amanhã para abrir a caixa ${r.dia + 1} 🎁`}</p>
+      <p>${ult ? 'Obrigado por jogar o calendário inteiro com o 100zinho! 🎅' : `Mas quem volta todo dia tem mais chance! Sua sequência: <b>${r.sequencia || 1} ${r.sequencia > 1 ? 'dias' : 'dia'}</b>. Volte amanhã para abrir a caixa ${r.dia + 1} 🎁`}</p>
       <div class="acoes">
         <a class="btn" href="${CONFIG.LINK_COMPRA}" target="_blank" rel="noopener" style="text-decoration:none;display:block">Tentar a sorte nos sorteios de hoje</a>
         <a class="btn fantasma" href="${CONFIG.LINK_VIP}" target="_blank" rel="noopener" style="text-decoration:none;display:block">Me avise da caixa de amanhã</a>
@@ -945,7 +945,7 @@ function meusPremios(){
 }
 
 async function compartilhar(){
-  const dados = { title: 'Calendário do Advento 100zinho', text: 'Tô abrindo uma caixa de presente por dia até o Natal na 100zinho da Sorte 🎄 Vem jogar também:', url: CONFIG.LINK_JOGO };
+  const dados = { title: 'Calendário do Advento 100zinho', text: 'Tô abrindo uma caixa de presente por dia até o Natal no 100zinho da Sorte 🎄 Vem jogar também:', url: CONFIG.LINK_JOGO };
   if (navigator.share){ try { await navigator.share(dados); } catch {} }
   else { window.open('https://wa.me/?text=' + encodeURIComponent(dados.text + ' ' + dados.url), '_blank'); }
 }
