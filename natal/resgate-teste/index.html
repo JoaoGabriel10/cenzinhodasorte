@@ -178,6 +178,7 @@ inp.addEventListener('input',()=>{err.textContent='';send.classList.toggle('vai'
 const rpcPub=async(fn,body)=>{const r=await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:`Bearer ${CONFIG.SUPABASE_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'erro');return j};
 const C=()=>S.cad||(S.cad={});
 const MASKS={cad_cpf:maskCpf,
+  tel_conta:v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d},
   cad_nasc:v=>{const d=v.replace(/\D/g,'').slice(0,8);return d.replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2})\/(\d{2})(\d)/,'$1/$2/$3')},
   cad_cep:v=>{const d=v.replace(/\D/g,'').slice(0,8);return d.length>5?d.slice(0,5)+'-'+d.slice(5):d}};
 inp.addEventListener('input',()=>{const m=S&&MASKS[S.step];if(!m)return;const c=inp.value.length===inp.selectionStart;inp.value=m(inp.value);if(c)inp.setSelectionRange(inp.value.length,inp.value.length)});
@@ -293,24 +294,26 @@ const steps={
   sms:{p:[3,'Cadastro'],msgs:()=>['Confere se o número tá certinho e espera 1 minutinho. Se não chegar, toca em "reenviar código" 😉',`<a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Voltar pro cadastro</a>`],
     wait:()=>choices([['Consegui ✅',()=>go('email')],['Ainda não deu',()=>go('ajuda')]])},
   antigo:{p:[2,'Sua conta'],msgs:()=>[`Vi aqui que você já é cliente do ${CONFIG.MARCA} 💙 Seu prêmio vai direto pra sua conta.`,
-      ...(INFO.cpf_mascarado?[`Vamos creditar na conta do CPF <b>${esc(INFO.cpf_mascarado)}</b>. É essa conta?`]:[])],
-    wait:()=>{if(INFO.cpf_mascarado){choices([['Sim, é essa ✅',()=>{S.email=INFO.cpf_mascarado;go('fim')}],['Não, é outro CPF',()=>go('email')]])}else go('email')}},
+      `Vamos creditar na conta do ${CONFIG.MARCA} que você acessa com o celular <b>${esc(fmtTel(P.tel))}</b>. É esse mesmo?`],
+    wait:()=>choices([['Sim, é esse ✅',()=>{S.email='Conta do celular '+fmtTel(P.tel);go('fim')}],['Entro com outro número',()=>go('tel_conta')]])},
+  tel_conta:{p:[3,'Sua conta'],msgs:()=>['Qual o <b>celular</b> que você usa pra entrar no site do 100zinho?'],
+    wait:()=>ask('(00) 00000-0000','tel',v=>v.replace(/\D/g,'').length<10?'Confere o número com DDD':'',v=>{S.email='Conta do celular '+fmtTel(v);go('fim')})},
   cliente:{p:[3,'Sua conta'],msgs:()=>[`Que bom que você já é da casa! 💙 Seu prêmio vai direto pra sua conta do ${CONFIG.MARCA}.`],
     wait:()=>go('email')},
   email:{p:[3,'Sua conta'],msgs:()=>['Qual o <b>CPF</b> da sua conta no 100zinho? É só pra creditar no lugar certo.','Digite no campo lá embaixo e toque na <b>setinha</b> ➤ para enviar.'],
     wait:()=>ask('000.000.000-00','tel',v=>cpfOk(v)?'':'CPF inválido, confere os números',v=>{S.email=v;go('fim')})},
   fim:{p:[4,'Resgate'],msgs:()=>[
     S.tipo==='ajuda'?`Recebido, ${esc(P.nome)}! Nossa equipe já está vendo o seu caso. Seu prêmio fica reservado 🔒`:`Pronto, ${esc(P.nome)}! Seu resgate está garantido 🎁`,
-    '__proto',S.tipo==='ajuda'?'Assim que resolvermos, o aviso aparece aqui no Calendário. Não precisa fazer mais nada 🎄':`Seu prêmio vai ser creditado na sua conta do ${CONFIG.MARCA} (CPF informado) em breve. Você não precisa fazer mais nada 🎄`,
+    '__proto',S.tipo==='ajuda'?'Assim que resolvermos, o aviso aparece aqui no Calendário. Não precisa fazer mais nada 🎄':`Seu prêmio vai ser creditado na sua conta do ${CONFIG.MARCA} em breve. Você não precisa fazer mais nada 🎄`,
     `💬 Qualquer coisa, nosso <b>suporte vai entrar em contato com você</b> pelo WhatsApp <b>${esc(fmtTel(CONFIG.WHATSAPP_CONTATO))}</b>. Salva esse número pra reconhecer a gente 😉`,
-    `<a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Abrir o ${CONFIG.MARCA}</a>`],
+    `<div style="text-align:center;font-weight:800;margin-bottom:8px">👇 Clique aqui para abrir o site</div><a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Abrir o ${CONFIG.MARCA}</a>`],
     wait:()=>choices([])}
 };
 function protoHtml(){
   const tipo={novo:'Conta nova',cliente:'Já sou cliente',ajuda:'Preciso de ajuda no cadastro'}[S.tipo];
   const msg=`Olá! Ganhei no Calendário do Advento 100zinho 🎄\nPrêmio: ${P.premio}\nCódigo: ${P.codigo}\nNome: ${P.nome}\nWhatsApp do jogo: ${fmtTel(P.tel)}\nConta: ${tipo}${S.email?`\nCPF: ${S.email}`:''}`;
   return`<small style="color:var(--mute);font-size:13px">Seu código de resgate</small><div class="code">${esc(P.codigo)}</div>
-  <dl><dt>Prêmio</dt><dd>${esc(P.premio)}</dd><dt>Nome</dt><dd>${esc(P.nome)}</dd><dt>WhatsApp</dt><dd>${esc(fmtTel(P.tel))}</dd><dt>Conta</dt><dd>${esc(tipo)}</dd>${S.email?`<dt>CPF</dt><dd>${esc(S.email)}</dd>`:''}</dl>
+  <dl><dt>Prêmio</dt><dd>${esc(P.premio)}</dd><dt>Nome</dt><dd>${esc(P.nome)}</dd><dt>WhatsApp</dt><dd>${esc(fmtTel(P.tel))}</dd><dt>Conta</dt><dd>${esc(tipo)}</dd>${S.email?`<dt>${/^Conta do celular/.test(S.email)?'Acesso':'CPF'}</dt><dd>${esc(S.email.replace(/^Conta do celular /,'Celular '))}</dd>`:''}</dl>
 `;
 }
 function registrar(etapa){ // avisa o BI (aba Suporte) em que etapa a pessoa está
