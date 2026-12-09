@@ -138,6 +138,10 @@ const P={
   tel:sess.tel||qs.get('t')||(CONFIG.MODO_TESTE?'5581999990000':'')
 };
 const KEY='advento100z_resgate_'+P.codigo;
+// Quem é o ganhador: cliente novo (bônus de boas-vindas) ou cliente antigo (prêmio escolhido ou já da base)
+let INFO={cliente:false,cpf_mascarado:null};
+const infoPronta=(async()=>{try{const r=await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/advent_chat_info`,{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:`Bearer ${CONFIG.SUPABASE_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({p_telefone:P.tel,p_codigo:P.codigo})});const j=await r.json();if(j&&j.ok)INFO=j}catch(e){}
+  if(CONFIG.MODO_TESTE&&qs.get('cliente')){INFO={cliente:true,cpf_mascarado:qs.get('cliente')==='cpf'?'***.651.386-**':null}}})();
 let S;
 const fresh=()=>({step:'intro',log:[],tipo:'novo',email:''});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -207,10 +211,9 @@ async function criarConta(){
 const endTxt=c=>[c.logradouro,c.numero].filter(Boolean).join(', ')+(c.complemento?' · '+c.complemento:'')+(c.bairro?' · '+c.bairro:'')+(c.cidade?` · ${c.cidade}/${c.uf}`:'');
 function renderConsent(){
   lockInput();
-  ch.innerHTML=`<div class="cons"><label><input type="checkbox" id="cs1"><span>Autorizo o <b>100zinho da Sorte</b> a usar meus dados (nome, CPF, data de nascimento, telefone, e-mail e endereço) para criar minha conta na plataforma e liberar meu prêmio.</span></label><label><input type="checkbox" id="cs2"><span>Confirmo que tenho <b>18 anos ou mais</b>.</span></label><button type="button" id="csOk" disabled>Continuar</button><button type="button" id="csNao" class="sec">Prefiro criar minha conta sozinho</button></div>`;
+  ch.innerHTML=`<div class="cons"><label><input type="checkbox" id="cs1"><span>Autorizo o <b>100zinho da Sorte</b> a usar meus dados (nome, CPF, data de nascimento, telefone, e-mail e endereço) para criar minha conta na plataforma e liberar meu prêmio.</span></label><label><input type="checkbox" id="cs2"><span>Confirmo que tenho <b>18 anos ou mais</b>.</span></label><button type="button" id="csOk" disabled>Continuar</button></div>`;
   const upd=()=>{$('csOk').disabled=!($('cs1').checked&&$('cs2').checked)};$('cs1').onchange=upd;$('cs2').onchange=upd;
   $('csOk').onclick=()=>{ch.innerHTML='';addMsg('u','✅ Autorizo o uso dos meus dados e tenho 18 anos ou mais');S.cad={consentimento_em:new Date().toISOString()};go('cad_nome')};
-  $('csNao').onclick=()=>{ch.innerHTML='';addMsg('u','Prefiro criar minha conta sozinho');go('cadastro')};
 }
 let pollT=null;
 function startPoll(){
@@ -227,10 +230,10 @@ function startPoll(){
 
 const steps={
   intro:{p:[1,'Prêmio'],msgs:()=>[CONFIG.VIDEO?'__video':`🎄 Ho ho ho! Parabéns, ${esc(P.nome)}!`,'__gift',`Eu sou o Noel, do suporte do ${CONFIG.MARCA}. Vou te ajudar a liberar seu prêmio em 3 passinhos.`,'Pra começar, toque no botão roxo <b>“Quero liberar meu prêmio”</b> aqui embaixo 👇'],
-    wait:()=>choices([['Quero liberar meu prêmio 🎁',()=>go('conta')]])},
+    wait:()=>choices([['Quero liberar meu prêmio 🎁',async()=>{await infoPronta;if(INFO.cliente){S.tipo='cliente';go('antigo')}else{S.tipo='novo';go('consent')}}]])},
   conta:{p:[2,'Sua conta'],msgs:()=>[`Você já tem cadastro no site do ${CONFIG.MARCA}? Toque na sua resposta aqui embaixo 👇`],
     wait:()=>choices([['Ainda não tenho',()=>{S.tipo='novo';go('consent')}],['Já tenho cadastro',()=>{S.tipo='cliente';go('cliente')}]])},
-  consent:{p:[3,'Seu cadastro'],msgs:()=>['Boa! 🙌 Eu mesmo cuido da sua conta no 100zinho, sem você precisar sair daqui.','São só algumas perguntinhas. Antes, preciso da sua autorização 👇'],
+  consent:{p:[2,'Seu cadastro'],msgs:()=>['Pra receber o prêmio você precisa de uma conta no 100zinho, e eu crio ela pra você agora mesmo, sem sair daqui 🙌','São só algumas perguntinhas. Antes, preciso da sua autorização 👇'],
     wait:()=>renderConsent()},
   cad_nome:{p:[3,'Seu cadastro'],msgs:()=>['Qual o seu <b>nome completo</b>?'],
     wait:()=>ask('Nome e sobrenome','text',v=>v.split(/\s+/).length<2?'Digite nome e sobrenome':'',v=>{C().nome=v;go('cad_cpf')})},
@@ -287,10 +290,13 @@ const steps={
     wait:()=>choices([['Não chegou o código',()=>go('sms')],['Diz que já tenho conta',()=>{S.tipo='cliente';go('cliente')}],['Outro problema',()=>go('ajuda')]])},
   sms:{p:[3,'Cadastro'],msgs:()=>['Confere se o número tá certinho e espera 1 minutinho. Se não chegar, toca em "reenviar código" 😉',`<a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Voltar pro cadastro</a>`],
     wait:()=>choices([['Consegui ✅',()=>go('email')],['Ainda não deu',()=>go('ajuda')]])},
+  antigo:{p:[2,'Sua conta'],msgs:()=>[`Vi aqui que você já é cliente do ${CONFIG.MARCA} 💙 Seu prêmio vai direto pra sua conta.`,
+      ...(INFO.cpf_mascarado?[`Vamos creditar na conta do CPF <b>${esc(INFO.cpf_mascarado)}</b>. É essa conta?`]:[])],
+    wait:()=>{if(INFO.cpf_mascarado){choices([['Sim, é essa ✅',()=>{S.email=INFO.cpf_mascarado;go('fim')}],['Não, é outro CPF',()=>go('email')],['Não tenho conta',()=>{S.tipo='novo';go('consent')}]])}else go('email')}},
   cliente:{p:[3,'Sua conta'],msgs:()=>[`Que bom que você já é da casa! 💙 Seu prêmio vai direto pra sua conta do ${CONFIG.MARCA}.`],
     wait:()=>go('email')},
-  email:{p:[3,'Sua conta'],msgs:()=>['Qual CPF você usou no cadastro? Assim o atendente acha sua conta rapidinho.','Digite no campo lá embaixo e toque na <b>setinha</b> ➤ para enviar.'],
-    wait:()=>ask('000.000.000-00','tel',v=>cpfOk(v)?'':'CPF inválido, confere os números',v=>{S.email=v;go('fim')})},
+  email:{p:[3,'Sua conta'],msgs:()=>['Qual o <b>CPF</b> da sua conta no 100zinho? É só pra creditar no lugar certo.','Digite no campo lá embaixo e toque na <b>setinha</b> ➤ para enviar.'],
+    wait:()=>ask('000.000.000-00','tel',v=>cpfOk(v)?'':'CPF inválido, confere os números',v=>{S.email=v;go('fim')},['Não tenho conta ainda',()=>{S.tipo='novo';go('consent')}])},
   fim:{p:[4,'Resgate'],msgs:()=>[
     S.tipo==='ajuda'?`Recebido, ${esc(P.nome)}! Nossa equipe já está vendo o seu caso. Seu prêmio fica reservado 🔒`:`Pronto, ${esc(P.nome)}! Seu resgate está garantido 🎁`,
     '__proto',S.tipo==='ajuda'?'Assim que resolvermos, o aviso aparece aqui no Calendário. Não precisa fazer mais nada 🎄':`Seu prêmio vai ser creditado na sua conta do ${CONFIG.MARCA} (CPF informado) em breve. Você não precisa fazer mais nada 🎄`,
