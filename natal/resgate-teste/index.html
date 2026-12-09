@@ -229,7 +229,7 @@ function startPoll(){
 }
 
 const steps={
-  intro:{p:[1,'Prêmio'],msgs:()=>[CONFIG.VIDEO?'__video':`🎄 Ho ho ho! Parabéns, ${esc(P.nome)}!`,'__gift',`Eu sou o Noel, do suporte do ${CONFIG.MARCA}. Vou te ajudar a liberar seu prêmio em 3 passinhos.`,'Pra começar, toque no botão roxo <b>“Quero liberar meu prêmio”</b> aqui embaixo 👇'],
+  intro:{p:[1,'Prêmio'],msgs:()=>[CONFIG.VIDEO&&!INFO.cliente?'__video':`🎄 Ho ho ho! Parabéns, ${esc(P.nome)}!`,'__gift',`Eu sou o Noel, do suporte do ${CONFIG.MARCA}. Vou te ajudar a liberar seu prêmio em 3 passinhos.`,'Pra começar, toque no botão roxo <b>“Quero liberar meu prêmio”</b> aqui embaixo 👇'],
     wait:()=>choices([['Quero liberar meu prêmio 🎁',async()=>{await infoPronta;if(INFO.cliente){S.tipo='cliente';go('antigo')}else{S.tipo='novo';go('consent')}}]])},
   conta:{p:[2,'Sua conta'],msgs:()=>[`Você já tem cadastro no site do ${CONFIG.MARCA}? Toque na sua resposta aqui embaixo 👇`],
     wait:()=>choices([['Ainda não tenho',()=>{S.tipo='novo';go('consent')}],['Já tenho cadastro',()=>{S.tipo='cliente';go('cliente')}]])},
@@ -344,7 +344,7 @@ else{
   if(old&&old.log&&old.log.length&&steps[old.step]){
     S=old;S.log.forEach(l=>addMsg(l.who,l.html,l.cls,false));setProg(...steps[S.step].p);
     addMsg('b','Que bom que você voltou! Vamos continuar de onde paramos 👇','',false);steps[S.step].wait();
-  }else{S=fresh();save();go('intro')}
+  }else{S=fresh();save();infoPronta.then(()=>go('intro'))}
 }
 }
 </script>
