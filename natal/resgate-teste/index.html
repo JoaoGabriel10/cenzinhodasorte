@@ -112,6 +112,8 @@ const CONFIG = {
   UTM: {utm_source:'calendario-natal', utm_medium:'chat-noel', utm_campaign:'advento-2026', utm_content:'instagram-diarios-jg'},
   MARCA: '100zinho',
   WHATSAPP_SUPORTE: '5581995576674',
+  // número de onde o suporte chama o cliente (o cliente não recebe link para chamar)
+  WHATSAPP_CONTATO: '5581997796429',
   LINK_CADASTRO: 'https://www.100zinhodasorte.me/ref/instagram-diarios-jg',
   SESSAO_JOGO: 'advento100z_sessao',
   VIDEO: 'video-noel.mp4',
@@ -300,7 +302,7 @@ const steps={
   fim:{p:[4,'Resgate'],msgs:()=>[
     S.tipo==='ajuda'?`Recebido, ${esc(P.nome)}! Nossa equipe já está vendo o seu caso. Seu prêmio fica reservado 🔒`:`Pronto, ${esc(P.nome)}! Seu resgate está garantido 🎁`,
     '__proto',S.tipo==='ajuda'?'Assim que resolvermos, o aviso aparece aqui no Calendário. Não precisa fazer mais nada 🎄':`Seu prêmio vai ser creditado na sua conta do ${CONFIG.MARCA} (CPF informado) em breve. Você não precisa fazer mais nada 🎄`,
-    `💬 Qualquer coisa, nosso <b>suporte entra em contato com você pelo WhatsApp</b> ${esc(fmtTel(P.tel))}. Fica de olho!`,
+    `💬 Qualquer coisa, nosso <b>suporte vai entrar em contato com você</b> pelo WhatsApp <b>${esc(fmtTel(CONFIG.WHATSAPP_CONTATO))}</b>. Salva esse número pra reconhecer a gente 😉`,
     `<a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Abrir o ${CONFIG.MARCA}</a>`],
     wait:()=>choices([])}
 };
