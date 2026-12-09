@@ -300,6 +300,7 @@ const steps={
   fim:{p:[4,'Resgate'],msgs:()=>[
     S.tipo==='ajuda'?`Recebido, ${esc(P.nome)}! Nossa equipe já está vendo o seu caso. Seu prêmio fica reservado 🔒`:`Pronto, ${esc(P.nome)}! Seu resgate está garantido 🎁`,
     '__proto',S.tipo==='ajuda'?'Assim que resolvermos, o aviso aparece aqui no Calendário. Não precisa fazer mais nada 🎄':`Seu prêmio vai ser creditado na sua conta do ${CONFIG.MARCA} (CPF informado) em breve. Você não precisa fazer mais nada 🎄`,
+    `💬 Qualquer coisa, nosso <b>suporte entra em contato com você pelo WhatsApp</b> ${esc(fmtTel(P.tel))}. Fica de olho!`,
     `<a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Abrir o ${CONFIG.MARCA}</a>`],
     wait:()=>choices([])}
 };
