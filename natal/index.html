@@ -309,8 +309,8 @@ body:has(.faixa-teste:not(.oculto)) .app{padding-top:46px}
   <!-- CADASTRO -->
   <section id="telaCadastro" class="frame glow" style="margin-top:16px">
     <div id="formCadastro" class="form">
-      <label>Seu nome
-        <input id="inNome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?" maxlength="60" required>
+      <label>Seu nome completo
+        <input id="inNome" type="text" autocomplete="name" autocapitalize="words" placeholder="Nome e sobrenome" maxlength="60" required>
       </label>
       <label>Seu WhatsApp
         <input id="inTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(81) 99999-9999" maxlength="16" required>
@@ -959,7 +959,8 @@ async function enviarCadastro(){
   const nome = $('#inNome').value.trim().replace(/\s+/g, ' ');
   const tel = soDigitos($('#inTel').value);
   const err = $('#erroCadastro'); err.textContent = '';
-  if (nome.length < 2) return err.textContent = 'Digite seu nome.';
+  if (nome.length < 2) return err.textContent = 'Digite seu nome completo.';
+  if (nome.split(' ').filter(p => p.replace(/[^\p{L}]/gu, '').length >= 2).length < 2) return err.textContent = 'Digite seu nome e sobrenome (ex.: Maria Silva).';
   const telOk = (tel.length === 13 && tel.startsWith('55')) ? tel.slice(2) : tel;
   if (!/^[1-9][1-9]9\d{8}$/.test(telOk)) return err.textContent = 'Confira seu WhatsApp: DDD + número com 9 (ex.: 81 99999-9999).';
   const cpf = '';
