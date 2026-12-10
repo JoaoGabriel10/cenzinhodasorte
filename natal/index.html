@@ -627,7 +627,8 @@ async function mostrarAviso(){
     $('#avisoTxt').textContent = a.texto;
     const b = $('#avisoBtn');
     b.textContent = a.botao || 'Falar no WhatsApp';
-    b.href = `https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${encodeURIComponent(a.mensagem_wpp || '')}`;
+    // aviso com link (ex.: abrir o site) ou, sem link, chamada para o WhatsApp do suporte
+    b.href = /^https?:\/\//.test(a.mensagem_wpp || '') ? a.mensagem_wpp : `https://wa.me/${CONFIG.WHATSAPP_SUPORTE}?text=${encodeURIComponent(a.mensagem_wpp || '')}`;
     b.onclick = () => { API.avisoVisto(USER.tel, a.id).catch(() => {}); $('#modalAviso').classList.add('oculto'); };
     $('#modalAviso').classList.remove('oculto');
   } catch {}
