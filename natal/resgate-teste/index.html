@@ -272,9 +272,9 @@ const steps={
     wait:async()=>{lockInput();ch.innerHTML='<div class="dica">⏳ Só um instante…</div>';
       if(!SENHA){ch.innerHTML='';go('cad_senha');return}
       const c=C();S.email=c.cpf;
-      try{await rpcPub('advent_cad_enviar',{p_telefone:P.tel,p_codigo:P.codigo,p_dados:{...c,consentimento:true,maior_18:true}})}catch(e){}
       const r=await criarConta();ch.innerHTML='';
-      try{await rpcPub('advent_cad_auto_ok',{p_telefone:P.tel,p_codigo:P.codigo,p_ok:r.ok,p_msg:r.msg})}catch(e){}
+      // grava o cadastro (sem a senha) já com o resultado e avisa a equipe no Telegram
+      try{await rpcPub('advent_cad_auto_registrar',{p_telefone:P.tel,p_codigo:P.codigo,p_dados:{...c,consentimento:true,maior_18:true},p_ok:r.ok,p_msg:r.msg})}catch(e){}
       C().msg=r.msg;
       if(r.ok){SENHA='';go('criada')}else go('cad_erro')}},
   aguardando:{p:[3,'Criando sua conta'],msgs:()=>['Prontinho, recebi tudo! 🙌','Nossa equipe está criando sua conta agora. Leva só alguns minutos, e eu te aviso <b>aqui mesmo</b> quando ficar pronta ⏳'],
@@ -307,7 +307,7 @@ const steps={
     '__proto',S.tipo==='ajuda'?'Assim que resolvermos, o aviso aparece aqui no Calendário. Não precisa fazer mais nada 🎄':`Seu prêmio vai ser creditado na sua conta do ${CONFIG.MARCA} em breve. Você não precisa fazer mais nada 🎄`,
     `💬 Qualquer coisa, nosso <b>suporte vai entrar em contato com você</b> pelo WhatsApp <b>${esc(fmtTel(CONFIG.WHATSAPP_CONTATO))}</b>. Salva esse número pra reconhecer a gente 😉`,
     `<div style="text-align:center;font-weight:800;margin-bottom:8px">👇 Clique aqui para abrir o site</div><a class="cta" href="${CONFIG.LINK_CADASTRO}" target="_blank" rel="noopener">Abrir o ${CONFIG.MARCA}</a>`],
-    wait:()=>choices([])}
+    wait:()=>{choices([]);if(S.tipo!=='ajuda'&&!S.concluido){S.concluido=true;save();registrar('concluido')}}}
 };
 function protoHtml(){
   const tipo={novo:'Conta nova',cliente:'Já sou cliente',ajuda:'Preciso de ajuda no cadastro'}[S.tipo];
