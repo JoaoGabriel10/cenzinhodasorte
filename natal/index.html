@@ -851,7 +851,7 @@ $('#presente').addEventListener('click', async () => {
   const xpAntes = calcXP();
   if (!ABERTURAS.find(a => a.dia === r.dia)) ABERTURAS.push(r);
   PEDIR_PUSH = true;
-  setTimeout(() => { if (r.rotulo){ confete(); som('ganhar'); } else som('vazio'); mostrarResultado(r, false, calcXP() - xpAntes); render(); }, 1400);
+  setTimeout(() => { if (r.rotulo){ confete(); som('ganhar'); } else som('vazio'); mostrarResultado(r, false, calcXP() - xpAntes); render(); if (r.rotulo) setTimeout(mostrarAviso, 1800); }, 1400);
 });
 
 /* =========================================================
