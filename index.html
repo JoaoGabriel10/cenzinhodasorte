@@ -7,18 +7,15 @@
 <meta name="description" content="100zinho da Sorte — prêmios na conta, na hora. Escolha sua campanha e garanta seus números.">
 <meta name="theme-color" content="#080812">
 <meta property="og:title" content="100zinho da Sorte">
-<meta property="og:image" content="https://conheca100zinhodasorte.me/natal/capa-natal-100zinho.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:description" content="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia, de 1º a 25/12.">
+<meta property="og:image" content="https://conheca100zinhodasorte.me/api/capa">
+<meta property="og:description" content="Prêmios na conta, na hora. Veja as campanhas abertas agora e garanta seus números.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://conheca100zinhodasorte.me/natal/capa-natal-100zinho.jpg">
+<meta name="twitter:image" content="https://conheca100zinhodasorte.me/api/capa">
 <meta property="og:url" content="https://conheca100zinhodasorte.me/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="100zinho da Sorte">
-<meta property="og:image:secure_url" content="https://conheca100zinhodasorte.me/natal/capa-natal-100zinho.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia">
+<meta property="og:image:secure_url" content="https://conheca100zinhodasorte.me/api/capa">
+<meta property="og:image:alt" content="Prêmio principal da 100zinho da Sorte">
 <link rel="icon" href="https://incs-bucket.s3.amazonaws.com/20210518_60a4112b59747.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -461,83 +458,6 @@ section[id]{scroll-margin-top:96px}
   .btn-zap{width:100%;padding:14px 18px;font-size:14px}
 }
 
-/* ================= EVENTO DE NATAL (Calendário do Advento) ================= */
-.menu a.m-natal{color:#2a1500;background:linear-gradient(180deg,#ffe58a,var(--ouro));font-weight:800;box-shadow:0 0 18px rgba(255,201,60,.45);animation:natalBrilho 2.2s ease-in-out infinite}
-.menu a.m-natal:hover{color:#2a1500;background:linear-gradient(180deg,#fff0b0,#ffd25a)}
-@keyframes natalBrilho{0%,100%{box-shadow:0 0 10px rgba(255,201,60,.35)}50%{box-shadow:0 0 24px rgba(255,201,60,.8)}}
-.gaveta a.g-natal{color:#2a1500;background:linear-gradient(180deg,#ffe58a,var(--ouro));border-radius:12px;font-weight:800}
-.barra a.b-natal{color:#ffd166;position:relative}
-.barra a.b-natal::after{content:"NOVO";position:absolute;top:4px;right:calc(50% - 30px);font-size:8px;font-weight:900;background:#c8102e;color:#fff;padding:1px 5px;border-radius:999px;animation:natalBrilho 2.2s ease-in-out infinite}
-
-.natal-banner{display:block;margin:6px auto 22px;padding:0 16px;max-width:760px;text-decoration:none;color:#fff}
-.natal-banner .nb{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 12px;border-radius:18px;
-  background:radial-gradient(260px 140px at 15% 50%,rgba(176,107,255,.55),transparent 70%),linear-gradient(100deg,#1b1677,#0b1150 55%,#4a0f2e);
-  box-shadow:0 0 0 2px rgba(255,201,60,.6),0 0 28px rgba(123,61,255,.45),0 16px 30px -14px rgba(0,0,0,.8);transition:transform .2s}
-.natal-banner:hover .nb{transform:translateY(-2px)}
-.natal-banner .nb::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:nbBrilho 3.2s ease-in-out infinite}
-@keyframes nbBrilho{0%,40%{left:-60%}100%{left:130%}}
-.nb-gift{position:relative;flex:none;width:62px;height:62px;animation:nbPula 2.4s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(176,107,255,.7))}
-.nb-gift::before{content:"";position:absolute;left:10%;right:10%;bottom:6%;top:38%;border-radius:8px;background:linear-gradient(90deg,transparent 41%,#5b8cff 41%,#5b8cff 59%,transparent 59%),linear-gradient(160deg,#ff5468,#c8102e)}
-.nb-gift::after{content:"";position:absolute;left:4%;right:4%;top:26%;height:18%;border-radius:6px;background:linear-gradient(90deg,transparent 41%,#5b8cff 41%,#5b8cff 59%,transparent 59%),linear-gradient(180deg,#ff6a7c,#d81f3c)}
-.nb-gift i{position:absolute;left:50%;top:4%;width:48%;height:26%;transform:translateX(-50%)}
-.nb-gift i::before,.nb-gift i::after{content:"";position:absolute;top:0;width:52%;height:100%;border:4px solid #5b8cff;border-radius:50% 50% 40% 40%;box-sizing:border-box}
-.nb-gift i::before{left:0;transform:rotate(-20deg)} .nb-gift i::after{right:0;transform:rotate(20deg)}
-@keyframes nbPula{0%,100%{transform:rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
-.nb-txt{flex:1;min-width:0;text-align:left}
-.nb-tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#2a1500;background:linear-gradient(90deg,#ffe58a,var(--ouro));padding:2px 8px;border-radius:999px}
-.nb-txt strong{display:block;font-family:var(--f-display);font-weight:900;font-size:clamp(17px,4.6vw,22px);line-height:1.1;text-transform:uppercase;margin:4px 0 2px}
-.nb-txt strong em{font-style:italic;color:#d9b8ff}
-.nb-txt small{display:block;font-size:12.5px;color:#c4ccff;line-height:1.3}
-.nb-cta{flex:none;display:grid;place-items:center;padding:11px 14px;border-radius:12px;font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.03em;
-  background:linear-gradient(180deg,#b06bff,#7b3dff 55%,#5b22e0);box-shadow:0 0 0 1.5px rgba(206,170,255,.6),0 4px 0 #3a138f;animation:pulso 2.4s ease-in-out infinite}
-@media (max-width:420px){.nb-cta{display:none}.natal-banner .nb::before{content:"›";position:absolute;right:12px;font-size:30px;font-weight:900;color:var(--ouro)}.nb-txt{padding-right:16px}}
-@media (prefers-reduced-motion:reduce){.nb-gift,.natal-banner .nb::after,.nb-cta{animation:none}}
-@media (prefers-reduced-motion:reduce){.menu a.m-natal,.barra a.b-natal::after{animation:none}}
-/* Natal dentro do popup */
-.pop .pop-natal{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 8px;border-radius:14px;text-decoration:none;color:#fff;text-align:left;
-  background:radial-gradient(160px 90px at 12% 50%,rgba(176,107,255,.55),transparent 70%),linear-gradient(100deg,#1b1677,#0b1150 55%,#4a0f2e);
-  box-shadow:0 0 0 1.5px rgba(255,201,60,.65),0 0 18px rgba(123,61,255,.4)}
-.pop .pop-natal::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:nbBrilho 3.2s ease-in-out infinite}
-.pop .pop-natal .nb-gift{width:40px;height:40px}
-.pop .pop-natal .nb-gift i::before,.pop .pop-natal .nb-gift i::after{border-width:3px}
-.pop .pn-txt{flex:1;min-width:0;line-height:1.2}
-.pop .pn-txt b{display:block;font-family:var(--f-display);font-weight:900;font-size:13px;white-space:nowrap;text-transform:uppercase}
-.pop .pn-txt b em{font-style:italic;color:#d9b8ff}
-.pop .pn-txt small{display:block;font-size:11.5px;color:#c4ccff;font-weight:600}
-.pop .pn-txt small span{color:var(--ouro);font-weight:800}
-.pop .pn-seta{flex:none;font-size:26px;font-weight:900;color:var(--ouro);line-height:1}
-@media (prefers-reduced-motion:reduce){.pop .pop-natal::after{animation:none}}
-/* Popup 100% Natal (até 25/12) */
-.pop .caixa.pn-modo{border-color:#ffc93c;background:linear-gradient(180deg,#1b1677,#0b1150 70%)}
-.pop .pn-palco{position:relative;height:170px;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(180px 120px at 50% 60%,rgba(176,107,255,.65),transparent 70%),radial-gradient(260px 160px at 50% 110%,rgba(200,16,46,.55),transparent 70%),linear-gradient(180deg,#120d55,#1b1677)}
-.pop .pn-palco .nb-gift{width:118px;height:118px;filter:drop-shadow(0 0 22px rgba(176,107,255,.9))}
-.pop .pn-palco .nb-gift i::before,.pop .pn-palco .nb-gift i::after{border-width:7px}
-.pop .pn-palco .nb-gift::before{border-radius:12px}
-.pop .pn-palco .pn-estrela{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3b8;box-shadow:0 0 10px #ffc93c;animation:pisca 1.6s infinite}
-.pop .pn-palco .pn-selo{position:absolute;top:10px;left:10px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#2a1500;background:linear-gradient(90deg,#ffe58a,var(--ouro));padding:3px 9px;border-radius:999px}
-.pop .pn-premios{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:-2px}
-.pop .pn-premios span{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(176,107,255,.18);border:1px solid rgba(206,170,255,.45);color:#e6d6ff}
-.pop .pn-cta{display:block;width:100%;padding:14px 16px;border-radius:999px;text-align:center;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:#2a1500;
-  background:linear-gradient(180deg,#ffe58a,var(--ouro));box-shadow:0 5px 0 #b8860b,0 0 24px rgba(255,201,60,.45);animation:natalBrilho 2.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.pop .pn-palco .nb-gift,.pop .pn-cta,.pop .pn-estrela{animation:none}}
-
-/* ===== BANNER NATAL (ARTE) ===== */
-.natal-banner.nb-img{position:relative;display:block}
-.natal-banner.nb-img img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:18px;box-shadow:0 12px 34px rgba(110,70,230,.35);transition:transform .2s}
-.natal-banner.nb-img:hover img{transform:translateY(-2px)}
-.natal-banner.nb-img .nb-pill{position:absolute;right:30px;bottom:14px;display:flex;align-items:center;gap:8px}
-.natal-banner.nb-img .nb-tag{position:static;display:inline-block;margin:0;background:#ffc93c;color:#1a1033;font-weight:900;font-size:11px;line-height:1;padding:6px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.natal-banner.nb-img .nb-cta{position:static;display:inline-block;margin:0;background:linear-gradient(90deg,#8a5cff,#b06bff);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:9px 18px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(138,92,255,.55)}
-@media (max-width:600px){.natal-banner.nb-img .nb-pill{right:24px;bottom:9px;gap:6px}.natal-banner.nb-img .nb-tag{font-size:9px;padding:5px 8px}.natal-banner.nb-img .nb-cta{font-size:11px;padding:7px 13px}.natal-banner.nb-img img{border-radius:14px}}
-
-/* ===== POPUP NATAL: PS5 + GTA VI ===== */
-.pn-ps5{display:inline-block;margin:2px auto 10px;padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#0b2a8a,#2f5be0);border:1px solid #7f9cff;color:#fff;font-weight:800;font-size:14px;line-height:1.25;box-shadow:0 0 18px rgba(70,120,255,.45);animation:ps5Brilho 2.2s ease-in-out infinite}
-.pn-ps5 b{color:#ffc93c;font-weight:900;white-space:nowrap}
-.pn-ps5{white-space:nowrap}
-@keyframes ps5Brilho{0%,100%{box-shadow:0 0 12px rgba(70,120,255,.35)}50%{box-shadow:0 0 24px rgba(70,120,255,.75)}}
-@media (max-width:600px){.pn-ps5{font-size:12.5px;padding:7px 12px;margin:0 auto 8px}}
-@media (prefers-reduced-motion:reduce){.pn-ps5{animation:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Q78EJZXHQ"></script>
@@ -592,7 +512,6 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
     <nav aria-label="Menu principal">
       <ul class="menu">
         <li><a href="#" aria-current="page">Início</a></li>
-        <li><a class="m-natal" href="/natal/">🎄 Natal</a></li>
         <li><a href="https://www.100zinhodasorte.me/campanhas">Campanhas</a></li>
         <li><a href="#ganhadores">Ganhadores</a></li>
         <li><a href="https://www.100zinhodasorte.me/comunicados">Avisos oficiais</a></li>
@@ -638,13 +557,6 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
     <p class="sub" data-sub-principal>Sorteio pela Loteria Federal · pagamento via PIX</p>
     <a class="link-reg" href="https://www.100zinhodasorte.me/termos-de-uso">Regulamento</a>
   </section>
-
-  <!-- ================= BANNER: EVENTO DE NATAL ================= -->
-  <a class="natal-banner nb-img" href="/natal/" aria-label="Calendário do Advento 100zinho: abrir minha caixa grátis">
-    <img src="/natal/capa-natal-100zinho.jpg" alt="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia e concorra a prêmios" width="1200" height="630" decoding="async">
-    <span class="nb-pill"><span class="nb-tag" data-nb-tag>Novo · 1º a 25/12</span><span class="nb-cta" data-nb-cta>Jogar</span></span>
-  </a>
-
 </div>
 
 
@@ -828,7 +740,6 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
     <button class="fechar" data-fechar aria-label="Fechar menu">×</button>
     <img src="https://incs-bucket.s3.amazonaws.com/20210308_60462ed7bfd0c.png" alt="100zinho da Sorte">
     <a href="#" data-fechar>Início</a>
-    <a class="g-natal" href="/natal/">🎄 Calendário do Advento</a>
     <a href="https://www.100zinhodasorte.me/campanhas">Campanhas</a>
     <a href="https://www.100zinhodasorte.me/meus-numeros">Meus títulos</a>
     <a href="#ganhadores" data-fechar>Ganhadores</a>
@@ -856,11 +767,6 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
       <p class="pop-rot">Sorteio <span class="quando" data-quando>hoje</span></p>
       <div class="relogio" data-relogio aria-label="Tempo até o próximo sorteio"><span class="u"><b data-d>00</b><small>DIAS</small></span><i>:</i><span class="u"><b data-h>00</b><small>HORAS</small></span><i>:</i><span class="u"><b data-m>00</b><small>MIN</small></span><i>:</i><span class="u"><b data-s>00</b><small>SEG</small></span></div>
       <a class="btn-comprar" data-link-principal href="https://www.100zinhodasorte.me/ref/instagram-diarios-jg">Garantir meus números</a>
-      <a class="pop-natal" href="/natal/" aria-label="Calendário do Advento 100zinho: abrir minha caixa grátis">
-        <span class="nb-gift" aria-hidden="true"><i></i></span>
-        <span class="pn-txt"><b>🎄 Calendário do <em>Advento</em></b><small><span data-pn-tag>Começa 1º/12</span> · caixa grátis todo dia</small></span>
-        <span class="pn-seta" aria-hidden="true">›</span>
-      </a>
       <button class="depois" type="button" data-fechar-pop>Agora não</button>
     </div>
   </div>
@@ -888,9 +794,9 @@ src="https://www.facebook.com/tr?id=1869793387549476&ev=PageView&noscript=1"
     <span class="bola"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="4.2"/><circle cx="16" cy="8" r="4.2"/><circle cx="8" cy="16" r="4.2"/><circle cx="16" cy="16" r="4.2"/></svg></span>
     Comprar
   </a>
-  <a class="b-natal" href="/natal/">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-5-1.5a1.5 1.5 0 0 1 0 3h-2v-.1A2.9 2.9 0 0 1 15 5.5Zm-6 0a2.9 2.9 0 0 1 2 2.9V8.5H9a1.5 1.5 0 0 1 0-3ZM11 20H7v-8h4v8Zm0-10H5V9h6v1Zm6 10h-4v-8h4v8Zm2-10h-6V9h6v1Z"/></svg>
-    Natal
+  <a href="#ganhadores">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3a1 1 0 0 1 1 1v2a5 5 0 0 1-4.3 4.95A5 5 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1a5 5 0 0 1-3.7-2.95A5 5 0 0 1 3 8V6a1 1 0 0 1 1-1h3V3Zm10 4v3.8A3 3 0 0 0 19 8V7h-2ZM5 7v1a3 3 0 0 0 2 2.8V7H5Z"/></svg>
+    Ganhadores
   </a>
   <a href="https://www.100zinhodasorte.me/contato">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M11 10h2v8h-2zM12 6.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z" fill="#363e9b"/></svg>
@@ -1131,7 +1037,6 @@ const Ganh=(function(){
       if(secB)secB.hidden=false;
       const box=document.getElementById('carrossel'),ant=box.querySelector('.seta.ant');
       box.querySelectorAll('.slide').forEach(s=>s.remove());
-      {const _a=new Date(Date.now()-3*3600e3),_m=_a.getUTCMonth()+1,_d=_a.getUTCDate();if(_m===12&&_d<=25){const a=document.createElement('a');a.className='slide';a.href='/natal/';a.setAttribute('aria-label','Calendário do Advento 100zinho: abrir minha caixa grátis');a.innerHTML='<img class="fundo" src="/natal/capa-natal-100zinho.jpg" alt="" aria-hidden="true"><img class="arte" src="/natal/capa-natal-100zinho.jpg" alt="Calendário do Advento 100zinho: abra 1 caixa de presente grátis por dia">';box.insertBefore(a,ant);}}
       C.slice(0,6).forEach((c,k)=>{const a=document.createElement('a');a.className='slide';a.href=LINK_COMPRA;
         a.innerHTML='<img class="fundo" src="'+esc(c.img)+'" alt="" aria-hidden="true"><img class="arte" src="'+esc(c.img)+'" alt="'+esc(c.titulo)+'"'+(k?' loading="lazy"':'')+'>';
         box.insertBefore(a,ant);});
@@ -1207,37 +1112,5 @@ const Ganh=(function(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!g.hidden)fechar();});
 })();
 </script>
-<script>(function(){var a=new Date(Date.now()-3*3600e3);if(a.getUTCMonth()===11&&a.getUTCDate()>25||a.getUTCMonth()<10){document.querySelectorAll('.m-natal,.g-natal,.b-natal').forEach(function(e){(e.closest('li')||e).hidden=true;});}})();</script>
-<script>(function(){var a=new Date(Date.now()-3*3600e3),m=a.getUTCMonth()+1,d=a.getUTCDate(),y=a.getUTCFullYear();
-var t=document.querySelector('[data-nb-tag]'),c=document.querySelector('[data-nb-cta]'),b=document.querySelector('.natal-banner');if(!b)return;
-if(m===12&&d<=25){t.textContent='Caixa '+d+' liberada!';c.textContent='Abrir';}
-else if(m===11){var f=Math.ceil((Date.UTC(y,11,1)-Date.UTC(y,10,d))/864e5);t.textContent='Começa em '+f+(f===1?' dia':' dias');c.textContent='Garantir';}
-else b.hidden=true;
-var pn=document.querySelector('.pop-natal'),pt=document.querySelector('[data-pn-tag]');
-if(pn){if(m===12&&d<=25)pt.textContent='Caixa '+d+' liberada hoje!';else if(m===11)pt.textContent='Começa em '+(Math.ceil((Date.UTC(y,11,1)-Date.UTC(y,10,d))/864e5))+(d===30?' dia':' dias');else pn.remove();}
-})();</script>
-<script>/* Popup vira 100% Natal até 25/12 */
-(function(){var a=new Date(Date.now()-3*3600e3),m=a.getUTCMonth()+1,d=a.getUTCDate(),y=a.getUTCFullYear();
-if(!(m===11||(m===12&&d<=25)))return;
-var pop=document.getElementById('popup');if(!pop)return;var cx=pop.querySelector('.caixa');cx.classList.add('pn-modo');
-var antes=m===11;
-cx.innerHTML='<button class="x" type="button" data-fechar-pop aria-label="Fechar">×</button>'+
-'<div class="faixa"><span class="luz"></span>'+(antes?(d===30?'Novo · Começa amanhã':'Novo · Começa 1º/12'):'Caixa '+d+' liberada hoje!')+'</div>'+
-'<div class="pn-palco" aria-hidden="true"><span class="pn-selo">🎄 Natal do 100zinho</span>'+
-'<span class="pn-estrela" style="left:18%;top:30%"></span><span class="pn-estrela" style="left:80%;top:24%;animation-delay:.5s"></span><span class="pn-estrela" style="left:70%;top:72%;animation-delay:1s"></span><span class="pn-estrela" style="left:24%;top:70%;animation-delay:.8s"></span>'+
-'<span class="nb-gift"><i></i></span></div>'+
-'<div class="corpo"><h3 id="pop-t">Calendário do <span>Advento</span></h3>'+
-'<p>Abra <b style="color:#fff">1 caixa de presente grátis</b> por dia, de 1º a 25 de dezembro.</p>'+
-'<div class="pn-ps5">🎮 Pode ter <b>PS5 + GTA VI</b>!</div>'+'<div class="pn-premios"><span>💰 Bônus em R$</span><span>🎟️ Cotas</span><span>🏷️ Cupons</span></div>'+
-'<p class="pop-rot">'+(antes?'Sua 1ª caixa libera em':'Próxima caixa em')+'</p>'+
-'<div class="relogio" aria-label="Contagem regressiva"><span class="u"><b data-ph>00</b><small>HORAS</small></span><i>:</i><span class="u"><b data-pm>00</b><small>MIN</small></span><i>:</i><span class="u"><b data-ps>00</b><small>SEG</small></span></div>'+
-'<a class="pn-cta" href="/natal/">'+(antes?'Garantir meu presente':'Abrir minha caixa')+'</a>'+
-'<button class="depois" type="button" data-fechar-pop>Agora não</button></div>';
-pop.addEventListener('click',function(e){if(e.target.closest('[data-fechar-pop]')){pop.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('cz_popup','1');}catch(x){}}});
-var H=cx.querySelector('[data-ph]'),M=cx.querySelector('[data-pm]'),S=cx.querySelector('[data-ps]'),z=function(n){return String(n).padStart(2,'0');};
-function tic(){var r=new Date(Date.now()-3*3600e3),f=86400-(r.getUTCHours()*3600+r.getUTCMinutes()*60+r.getUTCSeconds());H.textContent=z(Math.floor(f/3600));M.textContent=z(Math.floor(f%3600/60));S.textContent=z(f%60);}
-tic();setInterval(tic,1000);
-if(!window.czAbrirPopup){}else{setTimeout(function(){window.czAbrirPopup();},0);}
-})();</script>
 </body>
 </html>
